@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareHours — Caregiver Hours & Pay Tracker</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#7a3b12">
+<style>
+:root{--bg:#fff8f1;--card:#fff;--ink:#2b1a10;--mut:#7a6656;--acc:#e86a17;--acc2:#7a3b12;--line:#f0ddcc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.92;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(122,59,18,.06)}
+h2{margin:0 0 10px;font-size:18px}label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:var(--acc);color:#fff;width:100%}.ghost{background:#fff;border:1px solid var(--line);color:var(--acc2)}
+.big{font-size:34px;font-weight:800}.mut{color:var(--mut);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:#fff3e8;border-radius:12px;padding:12px 6px}.stat b{display:block;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.del{color:#b3261e;background:none;padding:4px;font-size:14px}
+.pro{border:2px dashed var(--acc);background:#fffaf4}
+@media print{button,.no-print{display:none}body{background:#fff}}
+</style></head><body>
+<header><h1>CareHours</h1><p>Caregiver hours, tasks &amp; pay — logged in seconds, ready for agency or attorney.</p></header>
+<main>
+<section class="card"><h2>Shift timer</h2>
+<div class="big" id="timer">00:00:00</div><p class="mut" id="timerState">Not clocked in.</p>
+<button class="primary" id="clockBtn">Clock in</button></section>
+<section class="card"><h2>This week</h2><div class="stats">
+<div class="stat"><b id="wkHours">0.0</b>hours</div>
+<div class="stat"><b id="wkPay">$0</b>est. pay</div>
+<div class="stat"><b id="wkShifts">0</b>shifts</div></div>
+<label>Pay rate ($/hour) — e.g. MassHealth PCA $20.00–$22.40</label>
+<input id="rate" type="number" step="0.01" min="0" value="21.00"></section>
+<section class="card"><h2>Add shift</h2>
+<div class="row"><div><label>Date</label><input id="date" type="date"></div>
+<div><label>Care recipient (first name)</label><input id="who" placeholder="Mom"></div></div>
+<div class="row"><div><label>Start</label><input id="start" type="time"></div>
+<div><label>End</label><input id="end" type="time"></div></div>
+<label>Care tasks (tap all that apply)</label><div class="chips" id="tasks"></div>
+<label>Notes</label><textarea id="notes" rows="2" placeholder="Meds given, doctor call, rough night…"></textarea>
+<button class="primary" id="addBtn" style="margin-top:12px">Save shift</button></section>
+<section class="card"><h2>Log</h2><div id="log"></div>
+<div class="row no-print" style="margin-top:12px">
+<button class="ghost" id="csvBtn">Export CSV</button>
+<button class="ghost" onclick="window.print()">Print / PDF</button></div>
+<p class="mut">Data stays on this device (browser storage). Export regularly for agency, MassHealth PCA/AFC, personal-care-agreement, or attorney records.</p></section>
+<section class="card pro"><h2>CareHours Pro <span class="mut">(coming soon)</span></h2>
+<p>Multi-caregiver sync, agency-ready timesheets, pay-period reports, reminders, and document vault.</p>
+<button class="ghost" id="proBtn">Join the waitlist</button>
+<p class="mut" id="proMsg"></p></section>
+</main>
+<script>
+const TASKS=["Bathing","Dressing","Toileting","Transfer/mobility","Eating","Meds","Cueing/supervision","Meals","Housekeeping","Rides","Night care","Companionship"];
+let shifts=JSON.parse(localStorage.getItem("carehours")||"[]");
+let picked=new Set(), clockStart=+localStorage.getItem("carehours-clock")||0;
+const $=id=>document.getElementById(id);
+$("tasks").innerHTML=TASKS.map(t=>'<button type="button" class="chip" data-t="'+t+'">'+t+'</button>').join("");
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");picked.has(c.dataset.t)?picked.delete(c.dataset.t):picked.add(c.dataset.t)});
+$("date").value=new Date().toISOString().slice(0,10);
+$("rate").value=localStorage.getItem("carehours-rate")||"21.00";
+$("rate").oninput=()=>{localStorage.setItem("carehours-rate",$("rate").value);render()};
+function hrs(s){let p=x=>{let[h,m]=x.split(":").map(Number);return h+m/60};let a=p(s.start),b=p(s.end);if(b<a)b+=24;return b-a}
+function esc(x){return String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+ let ws=new Date();ws.setHours(0,0,0,0);ws.setDate(ws.getDate()-ws.getDay());
+ let wk=shifts.filter(s=>new Date(s.date+"T12:00")>=ws);
+ let h=wk.reduce((a,s)=>a+hrs(s),0);
+ $("wkHours").textContent=h.toFixed(1);
+ $("wkPay").textContent="$"+(h*(+$("rate").value||0)).toFixed(0);
+ $("wkShifts").textContent=wk.length;
+ $("log").innerHTML=shifts.length?'<table><tr><th>Date</th><th>Who</th><th>Time</th><th>Hrs</th><th>Tasks</th><th></th></tr>'+
+  [...shifts].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>'<tr><td>'+s.date+'</td><td>'+esc(s.who)+'</td><td>'+s.start+'–'+s.end+'</td><td>'+hrs(s).toFixed(1)+'</td><td>'+esc(s.tasks.join(", "))+(s.notes?'<br><span class="mut">'+esc(s.notes)+'</span>':'')+'</td><td><button class="del" onclick="del('+s.id+')">✕</button></td></tr>').join("")+"</table>"
+  :'<p class="mut">No shifts yet. Clock in or add one above.</p>';
+ localStorage.setItem("carehours",JSON.stringify(shifts));
+}
+window.del=id=>{shifts=shifts.filter(s=>s.id!==id);render()};
+$("addBtn").onclick=()=>{
+ if(!$("start").value||!$("end").value)return alert("Add start and end times.");
+ shifts.push({id:Date.now(),date:$("date").value,who:$("who").value,start:$("start").value,end:$("end").value,tasks:[...picked],notes:$("notes").value});
+ $("notes").value="";render();
+};
+function tick(){if(!clockStart)return;let s=Math.floor((Date.now()-clockStart)/1000);
+ $("timer").textContent=[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");}
+setInterval(tick,1000);
+function clockUI(){
+ $("clockBtn").textContent=clockStart?"Clock out & save shift":"Clock in";
+ $("timerState").textContent=clockStart?"Clocked in since "+new Date(clockStart).toLocaleTimeString():"Not clocked in.";
+ if(!clockStart)$("timer").textContent="00:00:00";tick();
+}
+$("clockBtn").onclick=()=>{
+ if(!clockStart){clockStart=Date.now();localStorage.setItem("carehours-clock",clockStart)}
+ else{let a=new Date(clockStart),b=new Date(),fmt=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  shifts.push({id:Date.now(),date:a.toISOString().slice(0,10),who:$("who").value,start:fmt(a),end:fmt(b),tasks:[...picked],notes:$("notes").value});
+  clockStart=0;localStorage.removeItem("carehours-clock");render();}
+ clockUI();
+};
+$("csvBtn").onclick=()=>{
+ let csv="date,recipient,start,end,hours,tasks,notes\n"+shifts.map(s=>[s.date,s.who,s.start,s.end,hrs(s).toFixed(2),'"'+s.tasks.join("; ")+'"','"'+(s.notes||"").replace(/"/g,'""')+'"'].join(",")).join("\n");
+ let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="carehours.csv";a.click();
+};
+$("proBtn").onclick=()=>{$("proMsg").textContent="On the list — Pro unlocks sync, timesheets & reports. (Waitlist placeholder; no payment taken.)";localStorage.setItem("carehours-pro","waitlist")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+render();clockUI();
+</script></body></html>
