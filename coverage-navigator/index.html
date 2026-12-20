@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prodigious Coverage Navigator — Coverage Information Packet</title>
+<meta name="description" content="Free information bot: enter the coverage you already have and get a comprehensive insurance information packet — free doors first, secondary coverage options, and the calls to make. Information only, not insurance advice or sales.">
+<style>
+  :root{--bg:#14100c;--card:#211a13;--ink:#f5ead9;--mut:#c9b896;--acc:#e8833a;--acc2:#7fb069;--bad:#d96c4f;--line:#3d2f1f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{padding:28px 20px 8px;text-align:center}
+  .badge{display:inline-block;background:var(--acc);color:#14100c;font-weight:bold;padding:3px 12px;border-radius:20px;font-size:.8rem;letter-spacing:.08em}
+  h1{margin:10px 0 4px;font-size:2rem}
+  .sub{color:var(--mut);max-width:720px;margin:0 auto}
+  main{max-width:820px;margin:0 auto;padding:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+  h2{color:var(--acc);margin-top:0;font-size:1.25rem}
+  h3{color:var(--acc2);margin-bottom:6px}
+  label{display:block;margin:14px 0 4px;font-weight:bold}
+  select,input[type=number],input[type=text],input[type=date],textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#171209;color:var(--ink);font-size:1rem;font-family:inherit}
+  textarea{min-height:64px}
+  fieldset{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+  fieldset:disabled{opacity:.45}
+  legend{color:var(--acc);font-weight:bold;padding:0 8px}
+  .paid{border-color:var(--acc)}
+  .gap{color:var(--bad)}
+  .small{font-size:.9rem;color:var(--mut)}
+  .checks label{font-weight:normal;display:inline-block;margin:4px 14px 4px 0}
+  button{background:var(--acc);color:#14100c;border:0;padding:14px 28px;font-size:1.1rem;font-weight:bold;border-radius:10px;cursor:pointer;width:100%}
+  button:hover{filter:brightness(1.1)}
+  .door{border-left:4px solid var(--acc2);padding:8px 14px;margin:12px 0;background:#1a140d;border-radius:0 10px 10px 0}
+  .door.maybe{border-color:var(--acc)}
+  .door.closed{border-color:var(--bad);opacity:.85}
+  .tag{font-size:.75rem;font-weight:bold;letter-spacing:.06em;padding:2px 8px;border-radius:10px;background:#33261a;color:var(--mut)}
+  .tag.free{background:var(--acc2);color:#14100c}.tag.pay{background:var(--acc);color:#14100c}.tag.no{background:var(--bad);color:#14100c}
+  table{width:100%;border-collapse:collapse;margin:10px 0}
+  td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  .script{background:#171209;border:1px dashed var(--line);border-radius:10px;padding:12px 16px;font-style:italic}
+  .disc{color:var(--mut);font-size:.88rem;border-top:1px solid var(--line);padding-top:14px}
+  .warn{color:var(--bad);font-weight:bold}
+  @media print{button,#intake{display:none}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">FREE INFORMATION — NOT INSURANCE ADVICE, NOT SALES</span>
+  <h1>Prodigious Coverage Navigator</h1>
+  <p class="sub">You worked your whole life and paid in. Then you find out the coverage you have won't pay for the care you actually need — and nobody tells you what stacks behind it. This bot does. Tell it what coverage you already have, and the free packet shows you the shape of your map: which categories of help exist for your situation, which look likely, which look closed, and where the money door probably is. The comprehensive packet ($34.99, one time) carries the key details: the exact programs, the exact figures and thresholds, paycheck math, home-and-asset protection analysis, the exact calls to make with scripts, and an attorney-ready fact brief built to bring to your attorney. Massachusetts rules v1 (Dec 2026 figures).</p>
+  <p class="sub" style="margin-top:12px"><strong>How it works:</strong> answer the questions below (bands, not exact figures — nothing you enter is stored or sent anywhere, it all runs in your browser), hit the button, print or save your free summary packet. No sign-up, no sales pitch, nobody calls you. The comprehensive packet (section 6, $34.99 one time, exact figures, consent first) unlocks after checkout and builds the deeper packet with exact programs, figures, call scripts, and an attorney-ready fact brief.</p>
+  <p class="sub" style="margin-top:12px"><strong>Straight talk:</strong> we are not licensed insurance agents. This is information and education only — we don't sell insurance, enroll anybody, or quote premiums. Decisions belong with free SHINE counselors, the agencies, and licensed professionals. The bot just makes sure you walk in knowing every door.</p>
+</header>
+<main>
+<section class="card" id="intake">
+  <h2>1. Who and where</h2>
+  <label>Care is for</label>
+  <select id="who"><option value="parent">My parent</option><option value="self">Me</option><option value="spouse">My spouse</option><option value="other">Other relative / client</option></select>
+  <label>Age of person needing care</label>
+  <input type="number" id="age" value="78" min="18" max="110">
+  <label>State</label>
+  <select id="state"><option value="MA">Massachusetts</option><option value="other">Another state (federal screen only)</option></select>
+  <label>Living situation</label>
+  <select id="living"><option value="family">Lives with family caregiver</option><option value="own">Own home, caregiver comes in</option><option value="alone">Lives alone, no regular caregiver</option><option value="facility">Assisted living / nursing facility</option></select>
+  <label>Caregiver relationship (who would be paid)</label>
+  <select id="cgrel"><option value="child">Adult child</option><option value="spouse">Spouse</option><option value="relative">Other relative / friend</option><option value="none">No family caregiver</option></select>
+  <label>Is the caregiver their legal guardian?</label>
+  <select id="guardian"><option value="no">No</option><option value="yes">Yes</option><option value="considering">Considering it</option></select>
+
+  <h2 style="margin-top:28px">2. Existing coverage</h2>
+  <label>Main coverage now</label>
+  <select id="coverage">
+    <option value="original">Original Medicare A+B</option>
+    <option value="advantage">Medicare Advantage</option>
+    <option value="original-medigap">Original Medicare + Medigap</option>
+    <option value="dual">Medicare + MassHealth (dual)</option>
+    <option value="masshealth">MassHealth only</option>
+    <option value="va">VA</option>
+    <option value="retiree">Medicare + retiree/employer secondary</option>
+    <option value="none">None / don't know</option>
+  </select>
+  <label>Veteran status</label>
+  <select id="vet"><option value="no">Not a veteran / spouse not a veteran</option><option value="vet">Person is a veteran</option><option value="survivor">Unremarried surviving spouse of wartime veteran</option><option value="unknown">Don't know</option></select>
+  <label>Old long-term care / hybrid life policy in a drawer?</label>
+  <select id="oldltc"><option value="unknown">Don't know — haven't checked</option><option value="yes">Yes</option><option value="no">No</option></select>
+
+  <h2 style="margin-top:28px">3. Money (bands — no exact figures needed)</h2>
+  <label>Monthly income of person needing care</label>
+  <select id="income">
+    <option value="1330">Up to $1,330/mo</option>
+    <option value="1769">$1,331 – $1,769/mo</option>
+    <option value="2527">$1,770 – $2,527/mo</option>
+    <option value="2982">$2,528 – $2,982/mo</option>
+    <option value="2993">$2,983 – $2,993/mo</option>
+    <option value="9999">Over $2,993/mo</option>
+    <option value="0">Don't know</option>
+  </select>
+  <label>Countable assets (bank accounts etc., not the home)</label>
+  <select id="assets"><option value="2000">Up to $2,000</option><option value="10000">$2,001 – $10,000</option><option value="99999">Over $10,000</option><option value="0">Don't know</option></select>
+
+  <h2 style="margin-top:28px">4. Health and care need</h2>
+  <label>Conditions</label>
+  <div class="checks">
+    <label><input type="checkbox" id="c-dementia"> Dementia</label>
+    <label><input type="checkbox" id="c-alzheimers"> Alzheimer's</label>
+    <label><input type="checkbox" id="c-cancer"> Cancer</label>
+    <label><input type="checkbox" id="c-parkinsons"> Parkinson's</label>
+    <label><input type="checkbox" id="c-stroke"> Stroke</label>
+    <label><input type="checkbox" id="c-other"> Other chronic condition</label>
+  </div>
+  <label>Daily activities needing HANDS-ON help (bathing, dressing, toileting, transfers, eating, meds)</label>
+  <select id="adlHands"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3 or more</option></select>
+  <label>Daily activities needing cueing / supervision only</label>
+  <select id="adlCue"><option value="0">0</option><option value="1">1</option><option value="2" selected>2 or more</option></select>
+  <label>Needs near-24-hour supervision / nursing-home level of care?</label>
+  <select id="nflevel"><option value="yes">Yes / likely</option><option value="no">No</option><option value="unknown">Don't know</option></select>
+  <label>Main goal</label>
+  <select id="goal"><option value="pay">Get the family caregiver paid</option><option value="respite">Respite / breaks</option><option value="costs">Cut premiums and copays</option><option value="home">Keep them home as long as possible</option><option value="all">All of it</option></select>
+
+
+  <h2 style="margin-top:28px">5. Home and assets — protecting them from the state</h2>
+  <label>Who owns the home they live in?</label>
+  <select id="homeown"><option value="them">They own it (their name on deed)</option><option value="spouse">Spouse owns / joint with spouse</option><option value="child">Adult child / family owns it</option><option value="rent">Rent / no home owned</option><option value="unknown">Don't know</option></select>
+  <label>Home value (rough band) and mortgage?</label>
+  <select id="homeval"><option value="450">Under $450k, little/no mortgage</option><option value="600">$450k – $650k</option><option value="900">$650k – $1.13M</option><option value="1500">Over $1.13M equity</option><option value="mortgage">Mortgage still owed (equity much lower)</option><option value="0">Don't know</option></select>
+  <label>Who lives in the home, and how long?</label>
+  <select id="homelive"><option value="cg2">Adult-child caregiver, 2+ years</option><option value="cg1">Adult-child caregiver, under 2 years</option><option value="spouse">Spouse lives there</option><option value="sibling">Sibling with ownership share, 1+ year</option><option value="alone">They live alone / caregiver comes in</option><option value="other">Other</option></select>
+  <label>Deed / trust situation now</label>
+  <select id="deed"><option value="sole">Sole name, no trust</option><option value="revocable">Revocable living trust</option><option value="irrevocable">Irrevocable trust (when funded?)</option><option value="lifeestate">Life estate deed</option><option value="joint">Joint with child/family</option><option value="unknown">Don't know</option></select>
+  <label>Timing — when might nursing-home / MassHealth long-term care be needed?</label>
+  <select id="timing"><option value="5plus">5+ years away, planning ahead</option><option value="2to5">2–5 years</option><option value="now">Now / crisis (in or entering facility)</option><option value="unknown">Don't know</option></select>
+  <label>Any gifts, deed transfers, or big money moved in last 5 years?</label>
+  <select id="gifts"><option value="no">No</option><option value="yes">Yes</option><option value="unknown">Don't know</option></select>
+
+  <p style="margin-top:24px"><button onclick="buildPlan()">Build my free information packet</button></p>
+
+  <h2 style="margin-top:32px" id="comprehensive">6. Comprehensive packet — $34.99 one time</h2>
+  <p class="sub"><strong>What the $34.99 buys — the key details the free packet leaves out:</strong> exact programs matched to your answers, exact figures and thresholds, caregiver paycheck math, secondary-coverage stack, home-and-asset protection analysis (estate recovery, trusts, look-back), closed doors and why, next calls in order with scripts, documentation checklists, and the attorney-ready fact brief. Information and organization only — not insurance, legal, tax, or medical advice.</p>
+  <p style="margin-top:16px"><a href="https://buy.stripe.com/5kQ3cv1Hf2SN1S2dMH3Nm0a"><button type="button">Buy the comprehensive packet — $34.99</button></a></p>
+  <p class="small" id="paid-note">After checkout you return here and the exact-figure intake below unlocks. Already paid and landed back here? The intake unlocks automatically on the return link.</p>
+  <p class="small">Clearly separated from the free packet above. The free packet uses bands only. This section asks for exact figures and names so the bot can build the comprehensive packet, including an attorney-ready fact brief in the order elder-law attorneys intake: people, authority, income, assets, home, debts, coverage, care, transfers, goals, deadlines, documents. <strong>Privacy:</strong> last 4 digits only for any account or Social Security number — there is no field for a full SSN anywhere on this page, and full account numbers are never asked for. Everything still runs in your browser; nothing entered here is stored or transmitted — it runs in your browser.</p>
+  <label style="font-weight:normal"><input type="checkbox" id="comp-consent" onchange="toggleComp()"> I understand this is information and organization only — not legal, insurance, tax, or medical advice, and no attorney-client relationship is created. I consent to entering exact figures for the comprehensive packet.</label>
+  <fieldset id="comp-fields" disabled>
+    <legend>Comprehensive packet intake — exact figures</legend>
+
+    <h3>Cover facts</h3>
+    <label>Prepared by (name / relationship)</label><input type="text" id="cp-preparer">
+    <label>Facts as of (date)</label><input type="date" id="cp-factsdate">
+    <label>Urgency / planning horizon</label>
+    <select id="cp-urgency"><option value="">Not provided</option><option>5+ years, planning ahead</option><option>2-5 years</option><option>Crisis — in facility or discharge pending</option></select>
+    <label>One-line goal, in the family's exact words</label><input type="text" id="cp-goalline">
+
+    <h3>1. Family tree and people</h3>
+    <label>Person needing care — full legal name</label><input type="text" id="cp-name">
+    <label>Date of birth</label><input type="date" id="cp-dob">
+    <label>SSN last 4 only (never the full number)</label><input type="text" id="cp-ssn4" maxlength="4" inputmode="numeric" placeholder="Last 4 only">
+    <label>Address</label><input type="text" id="cp-address">
+    <label>Marital status / citizenship or immigration status if relevant to benefits</label><input type="text" id="cp-marital">
+    <label>Spouse (name, DOB, health, living where) — or none</label><input type="text" id="cp-spouse">
+    <label>All children (name, DOB, town/state, married?, any disability or benefits of their own)</label><textarea id="cp-children"></textarea>
+    <label>Anyone else living in the home, since when, why</label><textarea id="cp-others-home"></textarea>
+    <label>Prior marriages / deceased spouse date</label><input type="text" id="cp-prior-marriages">
+    <label>Family conflict, estrangement, or competing decision-makers</label><textarea id="cp-conflict"></textarea>
+
+    <h3>2. Capacity and authority</h3>
+    <label>Diagnoses affecting capacity (type/stage, who diagnosed, when)</label><textarea id="cp-diagnoses"></textarea>
+    <label>Capacity concerns, in the family's words</label><textarea id="cp-capacity"></textarea>
+    <label>Durable POA (exists? date signed, agent, successor, springing or immediate, gifting authority yes/no/unknown)</label><textarea id="cp-poa"></textarea>
+    <label>Health care proxy / HIPAA release</label><input type="text" id="cp-proxy">
+    <label>Will (date, where the original lives)</label><input type="text" id="cp-will">
+    <label>Any trust (type, date, trustee, funded?)</label><input type="text" id="cp-trust">
+    <label>Guardianship / conservatorship (none / petitioned / in place — court, docket, guardian)</label><input type="text" id="cp-guardianship">
+    <label>Who makes decisions day to day / who the person trusts</label><input type="text" id="cp-decisions">
+
+    <h3>3. Income — exact amounts (replaces the free-tier band)</h3>
+    <table><tr><th>Source</th><th>Gross $/mo</th><th>Payee / start date / deposit bank + last 4</th></tr><tr><td>Social Security retirement/disability</td><td><input type="number" id="inc-ssa" min="0" step="0.01"></td><td><input type="text" id="inc-ssa-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>SSI</td><td><input type="number" id="inc-ssi" min="0" step="0.01"></td><td><input type="text" id="inc-ssi-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Pension(s)</td><td><input type="number" id="inc-pension" min="0" step="0.01"></td><td><input type="text" id="inc-pension-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Annuity payments</td><td><input type="number" id="inc-annuity" min="0" step="0.01"></td><td><input type="text" id="inc-annuity-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>VA benefits</td><td><input type="number" id="inc-va" min="0" step="0.01"></td><td><input type="text" id="inc-va-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Rental income</td><td><input type="number" id="inc-rental" min="0" step="0.01"></td><td><input type="text" id="inc-rental-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Trust income</td><td><input type="number" id="inc-trust" min="0" step="0.01"></td><td><input type="text" id="inc-trust-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Part-time work</td><td><input type="number" id="inc-work" min="0" step="0.01"></td><td><input type="text" id="inc-work-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Required minimum distributions</td><td><input type="number" id="inc-rmd" min="0" step="0.01"></td><td><input type="text" id="inc-rmd-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Other income</td><td><input type="number" id="inc-other" min="0" step="0.01"></td><td><input type="text" id="inc-other-note" placeholder="Payee, start date, bank + last 4 only"></td></tr></table>
+    <label>Income notes (COLA, tax notes, anything irregular)</label><textarea id="cp-income-notes"></textarea>
+
+    <h3>4. Assets — exact balances, titling, beneficiaries (replaces the free-tier band)</h3>
+    <table><tr><th>Asset</th><th>Approx. balance $</th><th>Institution + last 4 / exact titling / beneficiaries / balance date</th></tr><tr><td>Checking account(s)</td><td><input type="number" id="ast-checking" min="0" step="0.01"></td><td><input type="text" id="ast-checking-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Savings account(s)</td><td><input type="number" id="ast-savings" min="0" step="0.01"></td><td><input type="text" id="ast-savings-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>CDs (note maturity dates)</td><td><input type="number" id="ast-cd" min="0" step="0.01"></td><td><input type="text" id="ast-cd-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Brokerage / investments</td><td><input type="number" id="ast-brokerage" min="0" step="0.01"></td><td><input type="text" id="ast-brokerage-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>IRA</td><td><input type="number" id="ast-ira" min="0" step="0.01"></td><td><input type="text" id="ast-ira-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>401(k) / employer retirement</td><td><input type="number" id="ast-401k" min="0" step="0.01"></td><td><input type="text" id="ast-401k-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Life insurance cash value (face value in notes)</td><td><input type="number" id="ast-lifecash" min="0" step="0.01"></td><td><input type="text" id="ast-lifecash-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Annuities (surrender schedule in notes)</td><td><input type="number" id="ast-annuity" min="0" step="0.01"></td><td><input type="text" id="ast-annuity-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Vehicles</td><td><input type="number" id="ast-vehicle" min="0" step="0.01"></td><td><input type="text" id="ast-vehicle-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Business interests</td><td><input type="number" id="ast-business" min="0" step="0.01"></td><td><input type="text" id="ast-business-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Expected inheritances</td><td><input type="number" id="ast-inherit" min="0" step="0.01"></td><td><input type="text" id="ast-inherit-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr></table>
+    <label>Safe deposit box / assets held by a relative / anything in someone else's name</label><textarea id="cp-assets-held"></textarea>
+    <label>Retirement details (owner, RMD status, beneficiaries)</label><textarea id="cp-retirement"></textarea>
+
+    <h3>5. The home — exact</h3>
+    <label>Home address</label><input type="text" id="cp-home-address">
+    <label>Owner(s) exactly as on the deed + deed type</label><input type="text" id="cp-deed-owners">
+    <label>Deed date + book/page if known</label><input type="text" id="cp-deed-date">
+    <label>Estimated value $ and basis (assessor / Zillow / appraisal)</label>
+    <input type="number" id="cp-home-value" min="0" step="0.01"><input type="text" id="cp-home-value-source" placeholder="Basis for estimate" style="margin-top:6px">
+    <label>Mortgage balance $</label><input type="number" id="cp-mortgage" min="0" step="0.01">
+    <label>HELOC balance $</label><input type="number" id="cp-heloc" min="0" step="0.01">
+    <label>Reverse mortgage balance $ (0 if none)</label><input type="number" id="cp-reverse" min="0" step="0.01">
+    <label>Who lives there now and since when (caregiver move-in date)</label><input type="text" id="cp-home-lives">
+    <label>Property tax + homeowner insurance amounts, exemptions claimed (41A/41C/17D/circuit breaker), who pays what</label><textarea id="cp-home-costs"></textarea>
+    <label>Intent to return if in a facility / vacancy dates</label><input type="text" id="cp-home-return">
+
+    <h3>6. Debts and obligations</h3>
+    <label>Debts with balances (mortgage, cards, medical, family loans + documented?, co-signed, tax liens, lawsuits)</label><textarea id="cp-debts"></textarea>
+
+    <h3>7. Coverage — exact</h3>
+    <label>Plan names (Medicare A/B/D, Advantage, Medigap type, MassHealth status, VA, retiree/union)</label><textarea id="cp-coverage-exact"></textarea>
+    <label>Premiums paid monthly, total $</label><input type="number" id="cp-premiums" min="0" step="0.01">
+    <label>MassHealth application / denial history with dates and reasons</label><textarea id="cp-masshealth-history"></textarea>
+    <label>Long-term care policy if any (insurer, daily benefit, elimination period) / Extra Help status</label><textarea id="cp-ltc-exact"></textarea>
+
+    <h3>8. Care needs and caregiver arrangement</h3>
+    <table><tr><th>Activity</th><th>Help level</th></tr><tr><td>Bathing</td><td><select id="adl-bathing"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Dressing</td><td><select id="adl-dressing"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Toileting</td><td><select id="adl-toileting"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Transfers / mobility</td><td><select id="adl-transfers"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Eating</td><td><select id="adl-eating"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Medications</td><td><select id="adl-meds"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr></table>
+    <label>IADLs, falls, wandering, night needs, supervision hours/day</label><textarea id="cp-care-detail"></textarea>
+    <label>Current care (who provides, hours/week, paid/unpaid, agency or family, cost)</label><textarea id="cp-current-care"></textarea>
+    <label>Facility history (hospital / rehab / nursing stays with dates, discharge deadlines)</label><textarea id="cp-facility-history"></textarea>
+
+    <h3>9. Caregiver-child proof pack</h3>
+    <label>Caregiver move-in date</label><input type="date" id="cp-cg-movein">
+    <label>Care tasks provided (specific tasks, not "helps out")</label><textarea id="cp-cg-tasks"></textarea>
+    <label>Residence-proof documents in hand (tax returns at address, ID, voter registration, utilities, bank mail)</label><textarea id="cp-cg-proof"></textarea>
+    <label>Physician who can attest care delayed institutionalization (name / letter status)</label><input type="text" id="cp-cg-physician">
+
+    <h3>10. Prior transfers and gifts — 60-month ledger</h3>
+    <label style="font-weight:normal"><input type="checkbox" id="cp-transfers-none"> No gifts, deed transfers, joint-owner additions, trust funding, below-market sales, or loan forgiveness in the last 60 months.</label>
+    <table><tr><th>Date</th><th>What was transferred</th><th>To whom</th><th>Value $</th><th>Consideration received / paper trail</th></tr><tr><td><input type="date" id="tr1-date"></td><td><input type="text" id="tr1-what"></td><td><input type="text" id="tr1-to"></td><td><input type="number" id="tr1-value" min="0" step="0.01"></td><td><input type="text" id="tr1-note"></td></tr><tr><td><input type="date" id="tr2-date"></td><td><input type="text" id="tr2-what"></td><td><input type="text" id="tr2-to"></td><td><input type="number" id="tr2-value" min="0" step="0.01"></td><td><input type="text" id="tr2-note"></td></tr><tr><td><input type="date" id="tr3-date"></td><td><input type="text" id="tr3-what"></td><td><input type="text" id="tr3-to"></td><td><input type="number" id="tr3-value" min="0" step="0.01"></td><td><input type="text" id="tr3-note"></td></tr><tr><td><input type="date" id="tr4-date"></td><td><input type="text" id="tr4-what"></td><td><input type="text" id="tr4-to"></td><td><input type="number" id="tr4-value" min="0" step="0.01"></td><td><input type="text" id="tr4-note"></td></tr></table>
+    <label>Charitable / religious / birthday-holiday giving pattern</label><input type="text" id="cp-giving-pattern">
+
+    <h3>11. Goals — verbatim</h3>
+    <label>Goals in the family's exact words (stay home how long, facility acceptable when, house to whom, caregiver paid how, spouse protected how, inheritance wishes, fears)</label><textarea id="cp-goals"></textarea>
+    <label>Facility preferences</label><input type="text" id="cp-facility-pref">
+    <label>Trade-offs already discussed / disagreements</label><textarea id="cp-tradeoffs"></textarea>
+    <label>Questions the family wants the attorney to answer</label><textarea id="cp-questions"></textarea>
+
+    <h3>12. Deadlines</h3>
+    <label>Dated deadlines (discharge, appeal, estate-recovery notice date, renewals, CD maturities, RMD, look-back aging-out)</label><textarea id="cp-deadlines"></textarea>
+
+    <h3>13. Document inventory</h3>
+    <p class="small">"Good copy" standard: legible, complete pages including blank backs, balances dated within 30 days, name + last 4 visible, no full SSN or account numbers, PDFs named by document + date. Mark anything missing honestly — the packet includes a missing-items page.</p>
+    <table><tr><th>Document</th><th>Status</th><th>Document date / location</th></tr><tr><td>5 years of bank statements, all accounts</td><td><select id="doc-statements"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-statements-note"></td></tr><tr><td>Recorded deed copy (book/page)</td><td><select id="doc-deed"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-deed-note"></td></tr><tr><td>Durable POA copy</td><td><select id="doc-poa"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-poa-note"></td></tr><tr><td>Health care proxy / HIPAA release</td><td><select id="doc-proxy"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-proxy-note"></td></tr><tr><td>Will copy + original location</td><td><select id="doc-will"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-will-note"></td></tr><tr><td>Trust document(s)</td><td><select id="doc-trust"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-trust-note"></td></tr><tr><td>Income proof (SSA letter, pension statements, 1099s, tax returns)</td><td><select id="doc-income"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-income-note"></td></tr><tr><td>Beneficiary designations, per account</td><td><select id="doc-beneficiary"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-beneficiary-note"></td></tr><tr><td>Caregiver-child proof pack</td><td><select id="doc-careproof"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-careproof-note"></td></tr><tr><td>Physician letter (care delayed institutionalization)</td><td><select id="doc-physician"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-physician-note"></td></tr><tr><td>Caregiver birth certificate</td><td><select id="doc-birthcert"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-birthcert-note"></td></tr><tr><td>Transfer paper (checks, gift letters, closings)</td><td><select id="doc-transfer"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-transfer-note"></td></tr><tr><td>Coverage cards, front/back</td><td><select id="doc-cards"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-cards-note"></td></tr><tr><td>MassHealth denial letter(s)</td><td><select id="doc-denial"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-denial-note"></td></tr><tr><td>Life insurance / annuity in-force illustrations</td><td><select id="doc-insurance"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-insurance-note"></td></tr><tr><td>Marriage certificate / death certificate / divorce decrees</td><td><select id="doc-family"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-family-note"></td></tr></table>
+    <label>Originals location list (will, deed, POA)</label><textarea id="cp-originals"></textarea>
+  </fieldset>
+  <p style="margin-top:16px"><button onclick="buildComprehensive()">Build comprehensive packet + attorney-ready plan</button></p>
+
+</section>
+
+<section class="card" id="plan" style="display:none"></section>
+<section class="card paid" id="plan2" style="display:none"></section>
+</main>
+
+<script>
+function v(id){return document.getElementById(id).value;}
+function c(id){return document.getElementById(id).checked;}
+function door(cls,tag,tagcls,title,body){
+  return '<div class="door '+cls+'"><span class="tag '+tagcls+'">'+tag+'</span> <strong>'+title+'</strong><br>'+body+'</div>';
+}
+function buildPlan(){
+  var ma = v('state')==='MA';
+  var income = parseInt(v('income'),10);       // band ceiling; 0 = unknown
+  var assets = parseInt(v('assets'),10);
+  var cov = v('coverage'), cg = v('cgrel'), guard = v('guardian');
+  var alz = c('c-alzheimers'), cancer = c('c-cancer');
+  var dementia = c('c-dementia') || alz, park = c('c-parkinsons');  // Alzheimer's IS dementia for GUIDE/HFC/For Their Thoughts/AFC-cueing doors
+  var hands = parseInt(v('adlHands'),10), cue = parseInt(v('adlCue'),10);
+  var nf = v('nflevel'), age = parseInt(v('age'),10)||0;
+  var liveIn = v('living')==='family';
+  var spouseCg = cg==='spouse', guardianBar = guard==='yes';
+  var original = cov==='original'||cov==='original-medigap'||cov==='retiree';
+  var dual = cov==='dual'||cov==='masshealth';
+  var incKnown = income>0, astKnown = assets>0;
+  var stdIncome = incKnown && income<=1330, fewIncome = incKnown && income<=2982;
+  var qmbIncome = incKnown && income<=2527, qiIncome = incKnown && income<=2993;
+  var astOK = astKnown && assets<=2000;
+  var h='', free='', pay='', secondary='', closed='', calls='', questions='';
+
+  h += '<h2>Your comprehensive insurance information packet</h2>';
+  h += '<p><strong>Headline:</strong> Medicare does not pay family caregivers or custodial long-term care, and no commercial secondary policy does either. ';
+  if(ma) h += 'In Massachusetts the paycheck doors are public — MassHealth PCA / Adult Foster Care, reached through MassHealth Standard, the Frail Elder Waiver, or the PCA income disregard — stacked <em>behind</em> Medicare, not instead of it.';
+  else h += 'This prototype carries Massachusetts state rules; below is the federal screen only. State Medicaid caregiver-pay rules for your state are the next build.';
+  h += '</p>';
+  if(alz) h += '<p><strong>Alzheimer\u2019s is dementia.</strong> Alzheimer\u2019s disease is a type of dementia, so every dementia door in this packet \u2014 GUIDE respite, Hilarity for Charity, For Their Thoughts, and AFC cueing/supervision \u2014 is screened for Alzheimer\u2019s exactly as for any other dementia diagnosis. A clinician-confirmed diagnosis is what programs ask for.</p>';
+  if(cancer) h += '<p><strong>Cancer changes the map:</strong> treatment coverage (below) is usually the biggest cost fight, not custodial care \u2014 but if income drops or care needs rise, the same MassHealth paycheck and home-protection doors in this packet still apply.</p>';
+
+  // Keep / Add / Drop
+  h += '<h3>Keep / Add / Drop</h3><table><tr><th>Move</th><th>What</th><th>Why</th></tr>';
+  if(original) h += '<tr><td><strong>Keep</strong></td><td>Original Medicare A+B</td><td>Keeps GUIDE dementia respite and Medigap options open; public doors stack behind it.</td></tr>';
+  if(cov==='advantage') h += '<tr><td><strong>Review</strong></td><td>Medicare Advantage plan</td><td>Blocks GUIDE; supplemental benefits are thin (companion hours, no cash to family). Talk to SHINE before switching anything.</td></tr>';
+  if(cov==='original-medigap') h += '<tr><td><strong>Keep if affordable</strong></td><td>Medigap</td><td>Fills Medicare cost-sharing only — never pays caregiver or custodial care. MA: continuous open enrollment, no pre-existing exclusions.</td></tr>';
+  if(cancer && ma) h += '<tr><td><strong>MA advantage</strong></td><td>Medigap/Supplement with active cancer</td><td>Massachusetts is year-round guaranteed-issue, community-rated: insurers cannot deny you, charge more, or impose a pre-existing waiting period because of cancer (211 CMR 17.10; annual Feb 1\u2013Mar 31 open enrollment). In most other states active/recent cancer is a Medigap underwriting denial outside the first 6-month window. A Supplement is what caps the Part B 20% on chemo \u2014 price Core vs Supplement 1A with SHINE before switching anything.</td></tr>';
+  if(cov==='retiree') h += '<tr><td><strong>Keep</strong></td><td>Retiree/employer secondary</td><td>Often the best secondary there is; dropping is usually irreversible.</td></tr>';
+  if(ma && qmbIncome) h += '<tr><td><strong>Add</strong></td><td>QMB (Medicare Savings Program)</td><td>Pays Part B premium ($202.90/mo in 2026) + Medicare cost-sharing. No asset test.</td></tr>';
+  else if(ma && qiIncome) h += '<tr><td><strong>Add</strong></td><td>SLMB/QI (Medicare Savings Program)</td><td>Pays Part B premium ($202.90/mo in 2026). No asset test.</td></tr>';
+  h += '<tr><td><strong>Drop</strong></td><td>Nothing yet</td><td>Never drop coverage before a SHINE counselor reviews the full picture.</td></tr></table>';
+
+  // Free doors
+  if(dementia && original) free += door('','FREE','free','GUIDE dementia program (Medicare)','Care navigator, 24/7 line, caregiver training, and respite up to <strong>$2,625/year</strong> arranged for you (not cash) at moderate-high complexity. Original Medicare A+B, living at home, not hospice. MA enrollment: AgeSpan 978-946-1211.');
+  if(dementia && !original) closed += door('closed','CLOSED','no','GUIDE dementia program','Requires Original Medicare A+B — Medicare Advantage / SCO / PACE block it. Do not switch plans just for GUIDE without SHINE counseling.');
+  if(ma) free += door('','FREE','free','Family Caregiver Support Program','Free Caregiver Specialist, counseling, training, respite via your ASAP (Worcester/Holden: Elder Services of Worcester Area, (508) 756-1545; statewide MassOptions 800-243-4636). Ask exactly how many respite hours/dollars.');
+  if(dementia && park) free += door('','FREE','free','Hilarity for Charity respite grant','100 hours of in-home care or 24 adult-day days, free. Parkinson\u2019s-related dementia is explicitly eligible; living at home with caregiver, hardship. Apply online, one application per quarter.');
+  if(dementia) free += door('','FREE','free','For Their Thoughts Foundation','Up to $1,000 cash for a live-in unpaid dementia carepartner — must be nominated by a professional (doctor/social worker), no self-nomination. Verify cycle status.');
+  if(cancer){
+    free += door('','CANCER','free','Medicare cancer treatment coverage \u2014 how the parts split','Part A: inpatient hospital care, skilled nursing after a qualifying stay, hospice. Part B: outpatient chemotherapy/radiation, infused/injected cancer drugs in a clinic, doctor visits, scans \u2014 typically 20% coinsurance after the Part B deductible on Original Medicare, with no annual cap on that 20% (a Medigap/Supplement or QMB is what caps it). Part D: most oral cancer drugs taken at home, anti-nausea and pain drugs \u2014 covered-drug out-of-pocket capped at $2,100 in 2026. Some oral anti-cancer drugs are Part B instead (injectable-equivalent/prodrug rule) \u2014 ask the oncologist\u2019s billing office which part each drug bills under before treatment starts.');
+    free += door('','FREE HELP','free','American Cancer Society + CancerCare','American Cancer Society 1-800-227-2345: free rides to treatment (Road To Recovery), free lodging near treatment (Hope Lodge), trial matching, navigation \u2014 no direct cash grants. CancerCare 1-800-813-4673: limited financial-assistance grants (transportation, home care, childcare) for people in active treatment meeting income guidelines, plus a Co-Payment Assistance Foundation for chemotherapy/targeted-drug copays for insured patients (funds open/close by diagnosis; income up to 500% of federal poverty level). NCI Cancer Information Service 1-800-422-6237 for trial searches and answers.');
+    free += door('','ASK FIRST','free','Hospital financial assistance (charity care)','Nonprofit hospitals must have a Financial Assistance Policy and give free or discounted care to patients it covers; you generally have at least 240 days from the first bill to apply. Ask the cancer center\u2019s financial counselor / social worker for the policy and application <em>before</em> paying, and ask them to hold bills while you apply. Also ask about drug-maker patient assistance and copay foundations for each expensive drug \u2014 the oncology social worker usually knows which funds are open.');
+    free += door('maybe','SCREEN','pay','Clinical trials','Medicare may cover routine patient-care costs in qualifying clinical trials of new ways to diagnose/treat cancer; the trial sponsor typically covers the experimental drug/procedures done only for the trial. Medicaid covers routine trial costs. Ask the trial team, in writing, which costs are sponsor-paid, which bill to Medicare/MassHealth, and which could land on the family \u2014 before enrolling.');
+    if(ma) free += door('maybe','MA DOOR','pay','MassHealth if income drops \u2014 incl. breast/cervical cancer door','If treatment cuts income: MassHealth Standard (disabled adults \u2264133% FPL), CommonHealth for disabled adults over that line (no upper income limit for working disabled adults 21\u201364; sliding premium above 150% FPL; no asset test), and a specific door \u2014 MassHealth Standard for breast or cervical cancer treatment at \u2264250% FPL with physician certification (130 CMR 505.002(F), premium may apply). File even if unsure; MassHealth screens the category. Rules verified Dec 2026 \u2014 confirm current figures at application.');
+    free += door('maybe','SCREEN','pay','Disability / SSDI if work stops','If cancer stops work: SSDI requires inability to do substantial gainful activity; many advanced cancers are on SSA\u2019s Compassionate Allowances fast-track list (decision sped up, sometimes ~10 days). Two waits still apply: 5 full months before SSDI cash, then 24 months of SSDI before Medicare (cancer has no waiver; only ALS/ESRD skip it). Bridge coverage during the wait: MassHealth/CommonHealth, COBRA, or Health Connector \u2014 do not go uninsured mid-treatment. SSI is the low-income/assets parallel door.');
+    free += door('maybe','WHEN RELEVANT','pay','Medicare hospice benefit','When doctors certify life expectancy of 6 months or less and comfort care is chosen over curative treatment: Part A hospice covers the hospice team, symptom drugs (up to $5/Rx copay), equipment, and short inpatient respite (5% copay) at home or in a facility; room and board in a nursing home is not covered, and day-to-day hands-on care at home still falls to family. Hospice can continue past 6 months with recertification, and can be revoked. GUIDE dementia respite and hospice cannot run at the same time.');
+  }
+  free += door('','FREE','free','Household doors','SNAP (60+/disabled medical deduction), HEAP fuel assistance, utility discounts, MA Senior Circuit Breaker credit (up to $2,890, 2026), caregiver tax credits ($500 federal other-dependent + $440 MA family credit). Screen them all — they stack with everything above.');
+
+  // Paycheck doors (MA)
+  if(ma){
+    if(guardianBar) pay += door('closed','BLOCKED','no','PCA & Adult Foster Care pay','<span class="warn">Legal guardian status bars the caregiver from both paychecks in MA.</span> Get elder-law advice before any guardianship move — it can kill the paycheck.');
+    if(guard==='considering') pay += door('maybe','WARNING','pay','Guardianship warning','<span class="warn">Do not pursue guardianship before elder-law advice</span> — a guardian cannot be the paid PCA or AFC caregiver in MA.');
+    if(spouseCg) pay += door('closed','BLOCKED','no','Spouse as paid caregiver (MA)','MA bars spouses from PCA and AFC pay (no spouse-pay law enacted). VA caregiver programs are the exception if veteran status applies.');
+    var pcaClinical = hands>=2, afcClinical = (hands+cue)>=1;
+    var stdLikely = dual || (stdIncome && astOK);
+    var fewLikely = fewIncome && astOK && nf==='yes';
+    if(!spouseCg && !guardianBar && cg!=='none'){
+      if(pcaClinical) pay += door(stdLikely||fewLikely?'':'maybe', stdLikely||fewLikely?'PAYCHECK':'SCREEN','pay','MassHealth PCA — hourly wage to family caregiver',
+        'Adult child / relative can be paid <strong>$20.00–$22.40/hr</strong> W-2 (20 hrs/wk \u2248 $1,733/mo; 40 hrs \u2248 $3,467/mo). Needs hands-on help with 2+ ADLs \u2014 your answers meet that screen. '+
+        (stdLikely?'MassHealth Standard looks reachable on these bands.':fewLikely?'Reachable via Frail Elder Waiver conferring Standard behind Medicare.':'Needs MassHealth Standard first \u2014 see secondary stack below.')+
+        ' <span class="warn">Surrogate trap:</span> whoever manages the PCA program for them cannot be the paid PCA \u2014 line up a second person.');
+      else pay += door('maybe','SCREEN','pay','MassHealth PCA — hourly wage','Needs <strong>hands-on</strong> help with 2+ daily activities; cueing/supervision alone generally does not count. Your answers fall short on hands-on count \u2014 AFC below fits dementia cueing better. An RN/OT evaluation decides.');
+      if(afcClinical && liveIn) pay += door(stdLikely||fewLikely?'':'maybe', stdLikely||fewLikely?'PAYCHECK':'SCREEN','pay','Adult Foster Care — tax-free live-in stipend',
+        'Cueing/supervision counts \u2014 easier dementia fit. State floor $25/day Level I, $49/day Level II, tax-free; agencies compete (Worcester examples $28/$57/day \u2248 $852/$1,734/mo). Get stipend quotes in writing from 2\u20133 agencies. PCA and AFC do not stack \u2014 pick one.');
+      if(afcClinical && !liveIn) pay += door('maybe','SCREEN','pay','Adult Foster Care','Requires caregiver and member living together. If living arrangements change, this door opens; PCA does not require live-in.');
+    }
+    // Secondary stack
+    if(stdIncome && astOK) secondary += door('','DOOR','free','MassHealth Standard','Income \u2264$1,330/mo + assets \u2264$2,000 on your bands \u2014 Standard unlocks PCA/AFC/SCO behind Medicare. File SACA-2 via MassHealth 800-841-2900.');
+    if(!stdIncome && incKnown && income<=1769) secondary += door('maybe','ASK BY NAME','pay','PCA income disregard','Income $1,331\u2013$1,769 with screened PCA need can still produce Standard. Overlooked \u2014 ask MassHealth for it by name.');
+    if(fewIncome && astOK) secondary += door(nf==='yes'?'':'maybe','MAIN DOOR','pay','Frail Elder Waiver \u2192 MassHealth as secondary','Income \u2264$2,982/mo, assets \u2264$2,000, nursing-facility level of care, living at home. Confers Standard behind Medicare and unlocks PCA/AFC pay. Screen through your ASAP (ESWA (508) 756-1545 for Worcester/Holden).');
+    if(fewIncome && astKnown && !astOK) secondary += door('maybe','SCREEN','pay','Assets over $2,000','Waiver/Standard asset limit is $2,000. A pooled trust (PLAN of MA) can shelter excess assets \u2014 elder-law attorney first; it does not verified-erase excess income.');
+    if(qmbIncome) secondary += door('','SECONDARY','free','QMB — closest true secondary','Income \u2264$2,527/mo, <strong>no asset test</strong>. Pays Part B premium + Medicare deductibles/coinsurance, triggers Part D Extra Help. Does not by itself unlock PCA/AFC \u2014 take it anyway.');
+    else if(qiIncome) secondary += door('','SECONDARY','free','SLMB/QI','Income up to $2,993/mo, no asset test. Pays Part B premium only; triggers Extra Help.');
+    if(age>=65 && (dual||stdIncome||fewIncome)) secondary += door('maybe','SCREEN','pay','SCO (Senior Care Options)','65+ with Medicare A+B + MassHealth Standard: one integrated plan, PCA/AFC authorizable inside it. Five plans serve Worcester County. Only after Standard exists.');
+    secondary += door('maybe','SCREEN','pay','MA Home Care Program + Consumer Directed Care','State-funded, no MassHealth needed, 60+ at home, income-based copay. Consumer Directed Care may let them hire their own worker \u2014 whether a live-in adult child qualifies, and the wage, must be verified with the ASAP in writing.');
+    secondary += door('','PRIVATE LEVER','pay','Personal care agreement','Their own income pays the caregiver under a written prospective agreement at a documented fair rate (~$20\u201322.40/hr anchor), doctor plan of care, daily logs, W-2 payroll. Protects against the 60-month look-back. Elder-law attorney first, especially on capacity/POA.');
+  }
+
+
+  // ===== Asset protection module (MA, Dec 2026 research) =====
+  var asset='';
+  if(ma){
+    var homeown=v('homeown'), homeval=v('homeval'), homelive=v('homelive'), deed=v('deed'), timing=v('timing'), gifts=v('gifts');
+    asset += '<p><strong>How the state takes it — the two separate fights.</strong> (1) <em>Eligibility while alive:</em> MassHealth counts assets; the home is usually exempt while they live there or intend to return, equity limit <strong>$1,130,000 in 2026</strong> (no limit while a spouse, child under 21, or blind/disabled child lives there). Worcester County median home ~$483k–$495k, Holden ~$506k–$593k — for most local homes the cap does not bite. Exempt does <strong>not</strong> mean protected: (2) <em>Estate recovery after death:</em> for deaths on/after Aug 1, 2024, MassHealth recovers only federally-required long-term-care costs (nursing facility / HCBS waiver, age 55+) and only from the <strong>probate estate</strong>. A home still in their sole name at death is in the probate estate and exposed; assets passing outside probate (survivorship, life-estate remainder, properly funded irrevocable trust) are outside recovery. Estates of $25,000 or less are waived. Liens can be placed during life in narrow cases (inpatient, no spouse/minor-disabled child/equity sibling at home, no reasonable expectation of return) with hearing rights.</p>';
+    if(homelive==='cg2' && cg==='child') asset += door('','EXEMPTION — YOUR STRONGEST DOOR','free','Caregiver-child exemption (the 2-year rule)','Federal + MA law: the home can transfer to an <strong>adult child who lived in the home for 2 years immediately before institutionalization and provided care that delayed it</strong> — no transfer penalty, and once transferred it is the child\u2019s home, outside estate recovery. Your answers fit the pattern. <strong>Documentation checklist (start now, MassHealth typically asks for):</strong> birth certificate proving relationship; proof of 2-year residence (child\u2019s tax returns at the address are office practice, plus ID, utility bills, voter registration, bank mail); physician letter on letterhead stating the care provided, how long, and that the care kept them home / delayed nursing-home placement — housekeeping, cooking, and rides alone get rejected, hands-on/personal care is what counts; care logs, medication lists, appointment records. Same home/apartment, not just same building. <span class="warn">Elder-law attorney before any deed is signed</span> — timing (transfer vs. application vs. admission) and proof decide this, and denials are appealable within 30 days.');
+    if(homelive==='cg1' && cg==='child') asset += door('maybe','BUILDING','pay','Caregiver-child exemption — clock running','Under 2 years of live-in caregiving so far. If care continues and institutionalization can be delayed past the 2-year mark, the home-transfer exemption above opens. Document residence and care <em>starting today</em> (tax returns at address, physician notes, care log) — you cannot recreate proof later.');
+    if(homelive==='sibling') asset += door('','EXEMPTION','free','Sibling equity exemption','Home can transfer penalty-free to a sibling who has an <strong>equity interest</strong> in the home and lived there at least <strong>1 year</strong> immediately before institutionalization. Paying taxes/repairs alone does not reliably create an equity interest in MA — a deed share is the clear proof. Attorney first.');
+    if(homelive==='spouse') asset += door('','PROTECTED FOR NOW','free','Spouse in the home','Home exempt with no equity cap while spouse lives there; transfers to a spouse are penalty-free; estate recovery is deferred until after the surviving spouse\u2019s death. Community spouse resource allowance up to $162,660 (2026), MA is a 100%-share state. Spousal annuity / sole-benefit trust planning is attorney territory.');
+    asset += door('closed','NO PROTECTION','no','Revocable living trust — straight answer','A revocable trust does <strong>not</strong> protect assets from MassHealth: principal is fully countable (130 CMR 520.023), and putting an exempt home into one can make it countable. It avoids probate only. Anyone who sold it as Medicaid protection sold the wrong tool.');
+    if(timing==='5plus'||timing==='2to5') asset += door('maybe','5-YEAR PLAY','pay','Irrevocable Medicaid Asset Protection Trust (MAPT)','The real trust tool: home/assets moved into an irrevocable trust, grantor keeps <strong>income and the right to live there, no access to principal, generally cannot be trustee</strong>. Funding starts a <strong>60-month look-back</strong>; after 5 years properly-drafted principal is generally noncountable and outside probate-only estate recovery. Inside 5 years it can cause a penalty (below). Drafting traps are real in MA case law (termination/comfort clauses made trusts countable — <em>Doherty</em>); tax basis step-up must be drafted in, retirement accounts never go in. Proper sequence: elder-law triage \u2192 choose trustee \u2192 draft \u2192 deed/funding \u2192 administer cleanly \u2192 calendar the 5-year date \u2192 full disclosure at application. <span class="warn">Attorney-drafted only — never a DIY or seminar trust.</span>');
+    if(deed==='irrevocable') asset += door('maybe','CHECK THE DATE','pay','Irrevocable trust already in place','Everything turns on <strong>when it was funded</strong> (each funding has its own 60-month clock) and its exact language. Bring the trust + deed to an elder-law attorney for a clause-by-clause review before applying.');
+    if(deed==='lifeestate') asset += door('maybe','PARTIAL','pay','Life estate deed','Remainder passes outside probate/recovery and basis step-up is generally preserved, but creating it was a partial gift (penalty on remainder value if inside look-back) and control is lost — cannot sell/refinance alone. <strong>Lady Bird / enhanced life estate deeds are NOT recognized in Massachusetts</strong> — anyone selling one here is a scam flag. MA also has no transfer-on-death deed for real estate.');
+    if(deed==='joint') asset += door('maybe','RISKY','pay','Joint ownership with child','The share given was a gift (look-back/penalty exposure) and is now exposed to the child\u2019s creditors, divorce, and bankruptcy; control is shared; basis step-up is partial. Attorney review before adding anyone else to a deed.');
+    asset += '<p><strong>Five-year look-back, plain:</strong> MassHealth reviews 60 months of transfers before application. Gifts, deed transfers, adding a joint owner, trust funding, selling below fair market value, and forgiving loans trigger it; fair-market sales, exempt transfers (spouse, disabled/minor child, caregiver child, sibling equity), and legitimate spend-down do not. Penalty = amount transferred \u00f7 <strong>$469/day</strong> (MA divisor for applications received on/after Nov 1, 2026; $450/day before) = days MassHealth will not pay for nursing-facility care. Example: a $46,900 gift = 100 penalty days. <span class="warn">The penalty clock starts when they are otherwise eligible and in care — not on the gift date.</span> Cure: returning assets in full/partial reduces the penalty, but returned money is countable again. MassHealth will demand 5 years of financial statements — paper everything.</p>';
+    if(gifts==='yes') asset += door('maybe','DISCLOSE + CALCULATE','pay','Transfers in the last 5 years','Do not hide them and do not apply blind. List every transfer (date, amount, to whom), calculate penalty days at $469/day, and let an elder-law attorney sequence cure / annuity bridge / application timing. Applying too early can start a penalty badly; too late burns private-pay money.');
+    if(timing==='now') asset += door('maybe','CRISIS — STILL DOORS','pay','Crisis planning (care needed now)','What still works: exempt transfers (caregiver child / spouse / disabled child / sibling), spousal protections (CSRA up to $162,660), legitimate spend-down (home repairs, prepaid irrevocable funeral, vehicle, debts), Medicaid-compliant annuity (irrevocable, actuarially sound, Commonwealth as remainder beneficiary), personal care agreement going forward, hardship waivers. Old half-a-loaf gifting is dead; any gift+annuity bridge is attorney-engineered math — this bot will not calculate splits. <span class="warn">Attorney before moving a dollar.</span>');
+    asset += '<p><strong>More home context:</strong> selling an exempt home turns it into countable cash unless reinvested in a new principal home within 3 calendar months after the month of receipt; capital-gains exclusion $250k/$500k (2-of-5-years) still applies. Reverse-mortgage proceeds retained past the month received become countable assets; loan comes due on death/sale/12-month absence. Renting rooms = countable income in the LTC program. MA property-tax doors: Clause 41A deferral (65+, lien, interest), 41C senior exemption, Circuit Breaker up to $2,890 (2026) — ask the town assessors for Holden/local adopted figures. Notify the homeowner insurer before a nursing-home move — vacancy over 60 days can suspend coverage.</p>';
+    asset += '<p><strong>Hardship waivers after death</strong> (personal representative applies within 60 days of claim notice): Residence+Financial (2-year residence, \u2264133% FPL, whole claim), Care Provided (2-year residence + care that avoided admission, whole claim, no income test), Income-Based (&lt;400% FPL, up to $50k/heir, $100k/estate). Caregiver families should calendar that 60-day deadline the day a claim arrives.</p>';
+    asset += '<p class="warn">Attorney-first rule: trusts, deeds, annuities, and transfers are legal acts with tax and control consequences that cannot be undone. This packet is information to walk into an elder-law consult prepared — it is not legal advice and it does not draft documents. Beware deed mills and "Medicaid secrets" sellers — Lady Bird / enhanced life estate deeds and transfer-on-death deeds do not exist in Massachusetts.</p>';
+  }
+
+  // VA
+  if(v('vet')==='survivor') pay += door('maybe','SCREEN','pay','VA Survivors Pension + Aid & Attendance','Unremarried surviving spouse of a wartime veteran: up to $18,697/yr; DIC $1,699.36/mo if death was service-connected. Paying a caregiver under an agreement reduces countable income. Apply free \u2014 never pay a pension poacher.');
+  if(v('vet')==='vet') pay += door('maybe','SCREEN','pay','VA caregiver programs','PCAFC stipend (70%+ service-connected) or Veteran-Directed Care budget can pay family. Screen through VA.');
+  if(v('vet')==='unknown') questions += '<li>Was the person (or their spouse) a wartime veteran? VA doors are real money if yes.</li>';
+
+  // Closed doors
+  if(park||dementia||cancer) closed += door('closed','CLOSED','no','New long-term care / hybrid insurance','Parkinson\u2019s, dementia (including Alzheimer\u2019s), and active/recent cancer are each knockout underwriting conditions for new LTC/hybrid policies (active cancer treatment is usually declined; many carriers want roughly 2+ years after treatment for common single cancers, longer/never for metastatic or certain types \u2014 carrier-specific, verify before applying, a decline can follow you). Only hunt for <em>pre-existing</em> policies/riders'+(v('oldltc')==='yes'?' \u2014 you said one may exist: read it for dementia-supervision triggers.':'.'));
+  closed += door('closed','LIMITED','no','Medigap / Medicare Advantage as caregiver pay','Medigap (MA Core $142.64\u2013$195.50/mo; Supplement 1A $233.24\u2013$254/mo, Mar 2026) fills Medicare cost-sharing only. Advantage supplemental benefits are companion hours, not cash to family. Neither pays custodial care or a family caregiver.');
+
+  if(!incKnown) questions += '<li>Monthly income (Social Security + pension, gross) \u2014 the bands decide which doors open.</li>';
+  if(!astKnown) questions += '<li>Countable assets (bank accounts) \u2014 the asset line decides several doors.</li>';
+  if(cov==='none') questions += '<li>Exact current coverage (Original vs Advantage, Part D, any Medigap/MassHealth now).</li>';
+  if(cancer) questions += '<li>Cancer type/stage, treating hospital, and which drugs bill Part B vs Part D \u2014 plus hospital financial-assistance application status.</li><li>Work status: still working, on leave, SSDI applied for? Income drop changes MassHealth doors.</li>';
+  if(alz) questions += '<li>Alzheimer\u2019s diagnosis paperwork (clinician-confirmed) \u2014 GUIDE and respite grants ask for it.</li>';
+  questions += '<li>Guardian / POA / health care proxy status, and who could manage a caregiver-pay program if needed.</li><li>House deed \u2014 whose name, any life estate?</li><li>Old policies, retiree health cards, DD-214 in the papers?</li>';
+
+  calls += '<h3>Next calls, in order</h3>';
+  if(ma){
+    calls += '<p><strong>1. Elder Services of Worcester Area (508) 756-1545</strong> (your ASAP may differ by town; MassOptions 800-243-4636 routes you):</p><div class="script">"I care full-time for my family member at home. I want a home care assessment, Family Caregiver Support Program respite, Frail Elder Waiver screening, MassHealth PCA/AFC screening so I can be paid as caregiver, and Consumer Directed Care rules in writing."</div>';
+    calls += '<p><strong>2. MassHealth 800-841-2900:</strong> file SACA-2 (not MSP-only) so Standard / MSP / waiver / PCA-disregard screen together. Ask for QMB and the PCA income disregard by name.</p>';
+    if(dementia && original) calls += '<p><strong>3. AgeSpan GUIDE 978-946-1211:</strong> confirm coverage area, assessment, respite tier.</p>';
+    if(cancer) calls += '<p><strong>Cancer calls:</strong> hospital financial counselor + oncology social worker (charity care, copay foundations, drug assistance); American Cancer Society 1-800-227-2345 (rides/lodging); CancerCare 1-800-813-4673 (grants/copay funds); SSA if work has stopped (Compassionate Allowances screen).</p>';
+    calls += '<p><strong>Then:</strong> elder-law attorney before any agreement, trust, deed, or guardianship move. SHINE counselor (free, unbiased) before changing any Medicare coverage.</p>';
+  } else {
+    calls += '<p><strong>1. Eldercare Locator / local Area Agency on Aging</strong> for caregiver support + Medicaid home-care screening in your state. <strong>2. SHINE/SHIP counselor</strong> (free) before changing Medicare coverage. <strong>3. Elder-law attorney</strong> before agreements or asset moves.</p>';
+  }
+  calls += '<p><strong>Documents to have ready:</strong> Medicare/MassHealth cards, Social Security award letter, bank statements, medication list, diagnosis paperwork, deed, POA/proxy papers, utility bills, any insurance policies.</p>';
+
+  // FREE PACKET = summary only (Ryan, Dec 20 2026): categories + likely/screen/closed shape.
+  // Key details — exact programs, figures, thresholds, scripts, checklists — stay in the paid comprehensive packet.
+  function countDoors(x){return (x.match(/class="door/g)||[]).length;}
+  function catLine(label,x,note){var n=countDoors(x);return n?'<div class="door"><strong>'+label+':</strong> '+n+' door'+(n>1?'s':'')+' screened for your answers. '+note+'</div>':'';}
+  var out = '<h2>Your free summary packet</h2>';
+  out += '<p><strong>Headline:</strong> Medicare does not pay family caregivers or custodial long-term care, and no commercial secondary policy does either. ';
+  out += ma ? 'In Massachusetts the paycheck doors are public programs stacked <em>behind</em> Medicare, not instead of it — and your answers were screened against them.</p>' : 'Your answers were screened against the federal doors; Massachusetts state rules are the deep build in the comprehensive packet.</p>';
+  if(alz) out += '<p><strong>Alzheimer\u2019s is dementia</strong> — every dementia door was screened for it exactly as for any other dementia diagnosis.</p>';
+  if(cancer) out += '<p><strong>Cancer changes the map:</strong> treatment-cost doors were screened alongside the caregiver-pay and home-protection doors.</p>';
+  out += '<h3>What your screen found (categories)</h3>';
+  out += catLine('Free help / respite doors',free,'Exact programs, amounts, and enrollment contacts are in the comprehensive packet.');
+  out += catLine('Caregiver paycheck doors',pay,'Exact programs, wage/stipend figures, and eligibility thresholds are in the comprehensive packet.');
+  out += catLine('Secondary coverage behind Medicare',secondary,'Exact programs, income/asset thresholds, and what each pays are in the comprehensive packet.');
+  out += catLine('Home &amp; asset protection',asset,'Exemptions, trust/deed analysis, look-back math, and documentation checklists are in the comprehensive packet.');
+  out += catLine('Closed / limited doors',closed,'Which doors are closed for your situation, and why, is spelled out in the comprehensive packet.');
+  out += '<h3>Keep / drop — the one free rule</h3><p>Drop nothing yet. Never drop or switch coverage before a free SHINE counselor reviews the full picture. The keep/add/drop table for your exact coverage is in the comprehensive packet.</p>';
+  out += '<h3>Next calls</h3><p>Your local aging-services agency, MassHealth, a free SHINE counselor, and an elder-law attorney before any agreement, trust, deed, or guardianship move. The exact call order, phone numbers, and word-for-word scripts are in the comprehensive packet.</p>';
+  out += '<div class="door"><span class="tag pay">$34.99</span> <strong>Comprehensive packet — the key details</strong><br>Exact programs matched to your answers, exact figures and thresholds, paycheck math, secondary stack, home-and-asset analysis, closed doors and why, call scripts, documentation checklists, and the attorney-ready fact brief built to bring to your attorney. <a href="https://buy.stripe.com/5kQ3cv1Hf2SN1S2dMH3Nm0a">Buy the comprehensive packet — $34.99 one time</a></div>';
+  if(questions) out += '<h3>Answer these in the comprehensive intake to sharpen the plan</h3><ul>'+questions+'</ul>';
+  out += '<p class="disc"><strong>Disclaimer:</strong> This packet was built to bring to your attorney — organized facts and information so your elder-law consult starts ahead, not from zero. Education and navigation only — not insurance, legal, tax, or medical advice, and not an enrollment or document-drafting service. Asset-protection information (trusts, deeds, transfers, estate recovery) is general education only — it is not legal advice for your situation and creates no attorney-client relationship; an elder-law attorney must review before any deed, trust, annuity, or transfer. Eligibility is decided by MassHealth, CMS, VA, and the agencies on actual facts. Figures as of Dec 2026 (MA rules v1) — verify live before acting. Information only: Prodigious Coverage Navigator is not a licensed insurance agent, broker, or advisor; it does not sell, enroll, or quote. Nothing entered here is stored or transmitted — the packet is built in your browser.</p>';
+  out += '<p><button onclick="window.print()">Print / save this packet</button></p>';
+
+  var el = document.getElementById('plan');
+  el.innerHTML = out;
+  el.style.display = 'block';
+  el.scrollIntoView({behavior:'smooth'});
+}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tv(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function nv(id){var n=parseFloat(tv(id));return isNaN(n)?0:n;}
+function money(n){return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});}
+function row(label,val){return '<tr><td><strong>'+esc(label)+'</strong></td><td>'+(val?esc(val):'<span class="gap">Not provided — gap flagged for attorney</span>')+'</td></tr>';}
+function toggleComp(){document.getElementById('comp-fields').disabled=!document.getElementById('comp-consent').checked;}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='cp-ssn4'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);}});
+function addMonths(dateStr,months){var d=new Date(dateStr+'T00:00:00');if(isNaN(d))return '';d.setMonth(d.getMonth()+months);return d.toISOString().slice(0,10);}
+
+function isPaid(){return new URLSearchParams(location.search).get('paid')==='1';}
+function buildComprehensive(){
+  if(!isPaid()){alert('The comprehensive packet is the paid tier ($34.99 one time). Use the Buy button above — after checkout you return here and this intake unlocks.');location.hash='comprehensive';return;}
+  if(!document.getElementById('comp-consent').checked){alert('The comprehensive packet needs the consent checkbox above the exact-figure section first.');return;}
+  var factsDate=tv('cp-factsdate')||new Date().toISOString().slice(0,10);
+  var header='<p class="disc">Family-prepared information packet — built to bring to your attorney, organized facts and information so your elder-law consult starts ahead, not from zero. Not legal advice. Prepared '+esc(factsDate)+' with Prodigious Coverage Navigator (C&amp;R Digital). Facts as reported by the family; attorney to verify.</p>';
+  var h='<h2>Comprehensive packet — attorney-ready plan document</h2>'+header;
+  h+='<p>The family reports the facts below. Flags are questions for attorney discussion, not conclusions. Families in this situation commonly ask an attorney about the options listed near the end, including options a screen marked closed and why — selective presentation would mislead, so closed doors stay in.</p>';
+
+  // Cover
+  h+='<h3>Cover</h3><table>'
+    +row('Person needing care',tv('cp-name'))
+    +row('Date of birth',tv('cp-dob'))
+    +row('SSN last 4 only',tv('cp-ssn4'))
+    +row('Address',tv('cp-address'))
+    +row('Marital / citizenship status',tv('cp-marital'))
+    +row('Prepared by',tv('cp-preparer'))
+    +row('Facts as of',factsDate)
+    +row('Urgency / planning horizon',tv('cp-urgency'))
+    +row('Goal, family\u2019s words',tv('cp-goalline')?'\u201C'+tv('cp-goalline')+'\u201D':'')
+    +'</table>';
+
+  // 1 Family
+  h+='<h3>\u00A71 Family tree &amp; people</h3><table>'
+    +row('Spouse',tv('cp-spouse'))+row('All children',tv('cp-children'))
+    +row('Others living in the home',tv('cp-others-home'))
+    +row('Prior marriages / deceased spouse',tv('cp-prior-marriages'))
+    +row('Conflict / estrangement / competing decision-makers',tv('cp-conflict'))+'</table>';
+
+  // 2 Capacity
+  h+='<h3>\u00A72 Capacity &amp; authority</h3><table>'
+    +row('Diagnoses affecting capacity',tv('cp-diagnoses'))
+    +row('Capacity concerns, family\u2019s words',tv('cp-capacity'))
+    +row('Durable POA',tv('cp-poa'))+row('Health care proxy / HIPAA',tv('cp-proxy'))
+    +row('Will',tv('cp-will'))+row('Trust',tv('cp-trust'))
+    +row('Guardianship / conservatorship',tv('cp-guardianship'))
+    +row('Day-to-day decision maker',tv('cp-decisions'))+'</table>';
+
+  // 3 Income
+  var incItems=[['inc-ssa','Social Security'],['inc-ssi','SSI'],['inc-pension','Pension(s)'],['inc-annuity','Annuity payments'],['inc-va','VA benefits'],['inc-rental','Rental income'],['inc-trust','Trust income'],['inc-work','Part-time work'],['inc-rmd','RMDs'],['inc-other','Other']];
+  var incTotal=0, incRows='';
+  incItems.forEach(function(it){var amt=nv(it[0]);incTotal+=amt;if(amt||tv(it[0]+'-note'))incRows+='<tr><td>'+it[1]+'</td><td>'+money(amt)+'/mo</td><td>'+esc(tv(it[0]+'-note')||'Not provided')+'</td></tr>';});
+  h+='<h3>\u00A73 Income — exact</h3>';
+  h+= incRows?'<table><tr><th>Source</th><th>Gross</th><th>Payee / start / deposit last 4</th></tr>'+incRows+'</table>':'<p class="gap">No income sources provided — gap flagged.</p>';
+  h+='<p><strong>Total monthly gross (family-reported): '+money(incTotal)+'/mo.</strong> Massachusetts thresholds for comparison (Dec 2026 figures, verify live): MassHealth Standard $1,330 / PCA disregard $1,769 / QMB $2,527 / Frail Elder Waiver $2,982. This total is '
+    +(incTotal<=1330?'at or under the Standard line.':incTotal<=1769?'over the Standard line and at or under the PCA-disregard line.':incTotal<=2527?'over the PCA-disregard line and at or under the QMB line.':incTotal<=2982?'over the QMB line and at or under the Frail Elder Waiver line.':'over the Frail Elder Waiver line by '+money(incTotal-2982)+'/mo.')
+    +' Threshold comparison is arithmetic on reported figures; the agency determines eligibility.</p>';
+  if(tv('cp-income-notes'))h+='<p>Income notes: '+esc(tv('cp-income-notes'))+'</p>';
+
+  // 4 Assets
+  var astItems=[['ast-checking','Checking',1],['ast-savings','Savings',1],['ast-cd','CDs',1],['ast-brokerage','Brokerage',1],['ast-ira','IRA',1],['ast-401k','401(k)',1],['ast-lifecash','Life insurance cash value',1],['ast-annuity','Annuities',1],['ast-vehicle','Vehicles',0],['ast-business','Business interests',1],['ast-inherit','Expected inheritances',0]];
+  var countable=0, astRows='';
+  astItems.forEach(function(it){var amt=nv(it[0]);if(it[2])countable+=amt;if(amt||tv(it[0]+'-note'))astRows+='<tr><td>'+it[1]+'</td><td>'+money(amt)+'</td><td>'+esc(tv(it[0]+'-note')||'Titling/beneficiaries not provided — gap flagged')+'</td></tr>';});
+  h+='<h3>\u00A74 Assets — titling &amp; beneficiaries</h3>';
+  h+= astRows?'<table><tr><th>Asset</th><th>Balance</th><th>Institution last 4 / titling / beneficiaries</th></tr>'+astRows+'</table>':'<p class="gap">No assets provided — gap flagged.</p>';
+  h+='<p><strong>Bot pre-sort, attorney to confirm:</strong> countable-style total '+money(countable)+' against the $2,000 Massachusetts Standard/waiver asset limit. Vehicles and expected inheritances are listed separately in the table and excluded from this pre-sort; retirement-account treatment, exempt assets, and titling effects are attorney determinations.</p>';
+  h+='<table>'+row('Held by relative / safe deposit / other-name assets',tv('cp-assets-held'))+row('Retirement details',tv('cp-retirement'))+'</table>';
+
+  // 5 Home
+  var homeVal=nv('cp-home-value'), equity=homeVal-nv('cp-mortgage')-nv('cp-heloc')-nv('cp-reverse');
+  h+='<h3>\u00A75 The home</h3><table>'
+    +row('Address',tv('cp-home-address'))+row('Deed owners / type',tv('cp-deed-owners'))
+    +row('Deed date / book-page',tv('cp-deed-date'))
+    +row('Estimated value',homeVal?money(homeVal)+' ('+(tv('cp-home-value-source')||'basis not provided')+')':'')
+    +row('Mortgage / HELOC / reverse mortgage',money(nv('cp-mortgage'))+' / '+money(nv('cp-heloc'))+' / '+money(nv('cp-reverse')))
+    +row('Who lives there, since when',tv('cp-home-lives'))
+    +row('Taxes, insurance, exemptions, who pays',tv('cp-home-costs'))
+    +row('Intent to return / vacancy',tv('cp-home-return'))+'</table>';
+  if(homeVal)h+='<p><strong>Equity arithmetic:</strong> '+money(equity)+' against the 2026 Massachusetts home-equity limit of $1,130,000 (no cap while a spouse, child under 21, or blind/disabled child lives there). Exempt while alive is a separate question from estate recovery after death, which in Massachusetts reaches the probate estate only for deaths on/after Aug 1, 2024.</p>';
+
+  // 6 Debts
+  h+='<h3>\u00A76 Debts &amp; obligations</h3><table>'+row('Debts',tv('cp-debts'))+'</table>';
+
+  // 7 Coverage
+  h+='<h3>\u00A77 Coverage as it stands</h3><table>'
+    +row('Plan names',tv('cp-coverage-exact'))
+    +row('Premiums total',nv('cp-premiums')?money(nv('cp-premiums'))+'/mo':'')
+    +row('MassHealth history',tv('cp-masshealth-history'))
+    +row('LTC policy / Extra Help',tv('cp-ltc-exact'))+'</table>'
+    +'<p>Bot screen summary from the free packet (information screen, not a determination) is generated separately above when the free packet button is used; families commonly bring both printouts.</p>';
+
+  // 8 Care
+  var adlItems=[['adl-bathing','Bathing'],['adl-dressing','Dressing'],['adl-toileting','Toileting'],['adl-transfers','Transfers/mobility'],['adl-eating','Eating'],['adl-meds','Medications']];
+  var handsList=[],cueList=[],adlRows='';
+  adlItems.forEach(function(it){var val=tv(it[0]);if(val==='hands-on')handsList.push(it[1]);if(val==='cueing')cueList.push(it[1]);adlRows+='<tr><td>'+it[1]+'</td><td>'+esc(val||'Not provided')+'</td></tr>';});
+  h+='<h3>\u00A78 Care needs &amp; caregiver arrangement</h3><table><tr><th>Activity</th><th>Help level</th></tr>'+adlRows+'</table>'
+    +'<p>Hands-on ADLs reported: '+(handsList.join(', ')||'none reported')+' ('+handsList.length+'). Cueing/supervision ADLs reported: '+(cueList.join(', ')||'none reported')+' ('+cueList.length+'). Massachusetts PCA screening generally turns on hands-on help with 2+ ADLs; Adult Foster Care counts cueing/supervision. An RN/OT evaluation decides.</p>'
+    +'<table>'+row('IADLs / falls / wandering / night needs',tv('cp-care-detail'))
+    +row('Current care',tv('cp-current-care'))+row('Facility history',tv('cp-facility-history'))
+    +row('Caregiver move-in date',tv('cp-cg-movein'))+row('Caregiver tasks',tv('cp-cg-tasks'))
+    +row('Residence-proof documents in hand',tv('cp-cg-proof'))+row('Physician / letter status',tv('cp-cg-physician'))+'</table>';
+  if(tv('cp-cg-movein'))h+='<p><strong>Caregiver-child clock arithmetic:</strong> move-in '+esc(tv('cp-cg-movein'))+'; two-year anniversary '+esc(addMonths(tv('cp-cg-movein'),24))+'. The exemption generally requires 2 years of residence immediately before institutionalization plus care that delayed it; whether the facts meet it is an agency/attorney determination.</p>';
+
+  // 9 Transfers
+  h+='<h3>\u00A79 Prior transfers &amp; gifts — 60-month look-back ledger</h3>';
+  var trRows='', anyTransfer=false;
+  for(var n=1;n<=4;n++){
+    var d=tv('tr'+n+'-date'), what=tv('tr'+n+'-what'), to=tv('tr'+n+'-to'), val=nv('tr'+n+'-value'), note=tv('tr'+n+'-note');
+    if(d||what||to||val){anyTransfer=true;
+      var days=val?Math.ceil(val/469):0;
+      trRows+='<tr><td>'+esc(d||'Not provided')+'</td><td>'+esc(what||'Not provided')+'</td><td>'+esc(to||'Not provided')+'</td><td>'+money(val)+'</td><td>'+esc(note||'Paper trail not provided')+'</td><td>'+(val?money(val)+' \u00F7 $469/day \u2248 '+days+' penalty days if a penalty applied; ages out '+(d?esc(addMonths(d,60)):'date needed'):'')+'</td></tr>';}
+  }
+  if(anyTransfer)h+='<table><tr><th>Date</th><th>What</th><th>To whom</th><th>Value</th><th>Consideration / paper</th><th>Arithmetic only</th></tr>'+trRows+'</table>'
+    +'<p>Arithmetic at the published Massachusetts divisor ($469/day for applications received on/after Nov 1, 2026); attorney determines whether a penalty applies, and any penalty period generally starts when the person is otherwise eligible and in care, not on the transfer date.</p>';
+  else if(document.getElementById('cp-transfers-none').checked)h+='<p>The family reports no gifts, deed transfers, joint-owner additions, trust funding, below-market sales, or loan forgiveness in the last 60 months.</p>';
+  else h+='<p class="gap">Transfer ledger blank and the explicit-none box is unchecked — gap flagged. MassHealth reviews 60 months and typically demands 5 years of statements.</p>';
+  if(tv('cp-giving-pattern'))h+='<p>Giving pattern: '+esc(tv('cp-giving-pattern'))+'</p>';
+
+  // 10 Goals
+  h+='<h3>\u00A710 Goals in the family\u2019s words</h3><table>'
+    +row('Goals verbatim',tv('cp-goals')?'\u201C'+tv('cp-goals')+'\u201D':'')
+    +row('Facility preferences',tv('cp-facility-pref'))
+    +row('Trade-offs / disagreements',tv('cp-tradeoffs'))
+    +row('Questions for the attorney',tv('cp-questions'))+'</table>';
+
+  // 11 Deadlines
+  h+='<h3>\u00A711 Timeline &amp; deadlines</h3><table>'+row('Dated deadlines',tv('cp-deadlines'))+'</table>'
+    +'<p>Reference clocks families commonly calendar with an attorney: 60-month look-back aging-out dates (ledger above), caregiver-child 2-year anniversary, 30-day appeal windows, 60-day hardship-waiver application window after an estate-recovery claim notice, and 3-calendar-month reinvestment window after a home sale.</p>';
+
+  // 12 Inventory + missing page
+  var docItems=[['doc-statements','5 years of bank statements, all accounts'],['doc-deed','Recorded deed copy'],['doc-poa','Durable POA copy'],['doc-proxy','Health care proxy / HIPAA release'],['doc-will','Will copy + original location'],['doc-trust','Trust document(s)'],['doc-income','Income proof'],['doc-beneficiary','Beneficiary designations'],['doc-careproof','Caregiver-child proof pack'],['doc-physician','Physician letter'],['doc-birthcert','Caregiver birth certificate'],['doc-transfer','Transfer paper'],['doc-cards','Coverage cards'],['doc-denial','MassHealth denial letter(s)'],['doc-insurance','Life/annuity illustrations'],['doc-family','Marriage/death/divorce records']];
+  var docRows='', missing=[];
+  docItems.forEach(function(it){var st=tv(it[0]);docRows+='<tr><td>'+it[1]+'</td><td>'+esc(st)+'</td><td>'+esc(tv(it[0]+'-note')||'')+'</td></tr>';if(st==='missing')missing.push(it[1]);});
+  h+='<h3>\u00A712 Document inventory</h3><table><tr><th>Document</th><th>Status</th><th>Date / location</th></tr>'+docRows+'</table>'
+    +'<table>'+row('Originals locations',tv('cp-originals'))+'</table>';
+  h+='<h3>Missing-items page</h3>';
+  h+= missing.length?'<p>The family reports these items are missing or not yet gathered:</p><ul>'+missing.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>'
+                     :'<p>No inventory items are marked missing.</p>';
+
+  // Flags + options (facts-and-flags, safe framing)
+  var flags=[];
+  if(!tv('cp-poa'))flags.push('No POA information provided — authority to sign or gift is an open attorney question.');
+  if(tv('cp-poa')&&/unknown/i.test(tv('cp-poa')))flags.push('POA gifting authority reported as unknown — attorney read of the document is an open item.');
+  if(/guardian/i.test(tv('cp-guardianship'))&&!/none/i.test(tv('cp-guardianship')))flags.push('Guardianship status reported — in Massachusetts a legal guardian generally cannot be the paid PCA/AFC caregiver; attorney discussion flagged.');
+  if(incTotal>2982)flags.push('Reported income is over the Frail Elder Waiver line by '+money(incTotal-2982)+'/mo — deductions, disregards, or other doors are attorney/screen questions.');
+  if(countable>2000)flags.push('Bot pre-sort countable total is over the $2,000 limit — spend-down, exempt purchases, pooled trust, and timing are attorney discussion topics.');
+  if(!tv('cp-cg-physician'))flags.push('No physician identified for a caregiver-child attestation letter.');
+  if(anyTransfer)flags.push('Transfers inside 60 months are listed in \u00A79 — penalty, cure, and application timing are attorney determinations.');
+  h+='<h3>Flags for attorney discussion</h3>';
+  h+= flags.length?'<ul>'+flags.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>':'<p>No automatic flags generated from the reported facts.</p>';
+  h+='<h3>Options families commonly ask an attorney about</h3><ul>'
+    +'<li>Caregiver-child home-transfer exemption (2-year residence + care that delayed institutionalization) and its documentation.</li>'
+    +'<li>Sibling-equity, spouse, minor/disabled-child, and sole-benefit exempt transfers, where the family facts fit.</li>'
+    +'<li>Irrevocable Medicaid Asset Protection Trust: income/occupancy retained, no principal access, 60-month look-back per funding, drafting traps in Massachusetts case law.</li>'
+    +'<li>Revocable living trust: probate avoidance only; principal generally countable for MassHealth, and an exempt home placed in one can become countable — a closed door for asset protection, listed so the family hears it plainly.</li>'
+    +'<li>Life-estate deed consequences; Lady Bird/enhanced life-estate and transfer-on-death deeds are not recognized in Massachusetts.</li>'
+    +'<li>Personal care agreement at a documented fair rate with logs and payroll, capacity/POA permitting.</li>'
+    +'<li>MassHealth doors behind Medicare: Standard, Frail Elder Waiver, PCA income disregard, QMB/SLMB/QI, PCA vs. Adult Foster Care pay.</li>'
+    +'<li>Crisis tools where care is needed now: exempt transfers, spousal protections, legitimate spend-down, compliant annuity structure, hardship waivers.</li>'
+    +'</ul><p>Each option carries criteria, control, tax, and timing consequences. The bot screen flags topics for discussion because of the reported facts; the attorney advises on the actual law and documents.</p>';
+
+  h+='<p class="disc"><strong>Disclaimer:</strong> This packet was built to bring to your attorney — organized facts and information so your elder-law consult starts ahead, not from zero. Family-prepared information packet — not legal, insurance, tax, or medical advice, and no attorney-client relationship. Facts as reported by the family; attorney to verify. Figures as of Dec 2026, Massachusetts rules v1 — verify live before acting. Nothing entered here was stored or transmitted by this page; the packet was built in the browser. Last-4 identifiers only; no full SSN was requested.</p>';
+  h+='<p><button onclick="window.print()">Print / save comprehensive packet</button></p>';
+
+  var el=document.getElementById('plan2');
+  el.innerHTML=h; el.style.display='block'; el.scrollIntoView({behavior:'smooth'});
+}
+
+</script>
+
+<footer style="max-width:820px;margin:0 auto;padding:0 20px 40px">
+  <section class="card">
+    <h2>Who built this</h2>
+    <p>The Prodigious Coverage Navigator is a free public tool from <a href="https://candrdigital.com" style="color:var(--acc)">C&amp;R Digital</a> — we build websites, Google profiles, and AI answering for local businesses, and Prodigious Bots for organizations that serve families. If this packet helped you, that's the point. If your business or agency wants a bot like this on your own site, <a href="https://candrdigital.com" style="color:var(--acc)">start at candrdigital.com</a>.</p>
+    <p class="disc"><strong>Disclaimer:</strong> This packet was built to bring to your attorney — organized facts and information so your elder-law consult starts ahead, not from zero. Information and education only. Not insurance, legal, tax, or medical advice. Asset-protection content is general information only, not legal advice and no attorney-client relationship; consult an elder-law attorney before any deed, trust, annuity, or transfer. We are not licensed insurance agents or brokers; we do not sell insurance, enroll anyone in any plan, or provide premium quotes. Eligibility for any program is decided by MassHealth, CMS, VA, and the agencies on actual facts. Figures as of Dec 2026, Massachusetts rules v1 — verify live before acting. For free, unbiased Medicare counseling in Massachusetts, contact SHINE through MassOptions at 800-243-4636. Nothing you enter on this page is stored, transmitted, or sold; the packet is generated in your browser.</p>
+    <p class="disc">Prodigious Coverage Navigator — a Prodigious Bot by <a href="https://candrdigital.com" style="color:var(--acc)">C&amp;R Digital</a>.</p>
+  </section>
+</footer>
+</body>
+</html>
