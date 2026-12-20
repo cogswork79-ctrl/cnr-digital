@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prodigious Coverage Navigator — Coverage Information Packet</title>
-<meta name="description" content="Free information bot: enter the coverage you already have and get a comprehensive insurance information packet — free doors first, secondary coverage options, and the calls to make. Information only, not insurance advice or sales.">
+<meta name="description" content="Your loved one is sick and Medicare will not pay for the care they need. Free packet shows what help exists. The $29.99 packet gives the exact programs, figures, and a brief built for your attorney. Information only, not insurance advice or sales.">
 <style>
   :root{--bg:#07182e;--bg2:#0b2a4a;--card:#0e2f52;--card2:#123a63;--ink:#eef6ff;--mut:#a9c6e4;--acc:#38bdf8;--acc2:#2dd4bf;--cta:#f59e0b;--org:#f97316;--org2:#ea580c;--brn:#7c4a2d;--brn2:#d2a679;--brn3:#5b3a24;--bad:#fb7185;--line:#1e4a73}
   *{box-sizing:border-box}
@@ -48,16 +48,16 @@
 </head>
 <body>
 <header>
-  <span class="badge">FREE INFORMATION — NOT INSURANCE ADVICE, NOT SALES</span>
+  <span class="badge">FREE TO START — INFORMATION ONLY, NOTHING FOR SALE BUT THE PACKET</span>
   <h1>Prodigious Coverage Navigator</h1>
   <p class="sub">You worked your whole life and paid in. Then you find out the coverage you have won't pay for the care you actually need — and nobody tells you what stacks behind it. This bot does. Tell it what coverage you already have, and the free packet shows you the shape of your map: which categories of help exist for your situation, which look likely, which look closed, and where the money door probably is. The comprehensive packet ($29.99, one time) carries the key details: the exact programs, the exact figures and thresholds, paycheck math, home-and-asset protection analysis, the exact calls to make with scripts, and an attorney-ready fact brief built to bring to your attorney — <strong>we build the big packet for your attorney, so no time is wasted on him chasing information and costing you more money.</strong> Massachusetts rules v1 (Dec 2026 figures).</p>
-  <p class="sub" style="margin-top:12px"><strong>How it works:</strong> answer the questions below (bands, not exact figures — nothing you enter is stored or sent anywhere, it all runs in your browser), hit the button, print or save your free summary packet. No sign-up, no sales pitch, nobody calls you. The comprehensive packet (section 6, $29.99 one time, exact figures, consent first) unlocks after checkout and builds the deeper packet with exact programs, figures, call scripts, and an attorney-ready fact brief.</p>
-  <p class="sub" style="margin-top:12px"><strong>Straight talk:</strong> we are not licensed insurance agents. This is information and education only — we don't sell insurance, enroll anybody, or quote premiums. Decisions belong with free SHINE counselors, the agencies, and licensed professionals. The bot just makes sure you walk in knowing every door.</p>
+  <p class="sub" style="margin-top:12px">Answer the questions. That is it. Rough numbers are fine. Nothing you type is saved or sent anywhere — it stays on your phone or computer. You get a free packet that shows what kind of help is out there for your family. Nobody calls you. Nobody sells you anything.</p>
+  <p class="sub" style="margin-top:12px">We are not insurance agents and we are not lawyers. We do not sell insurance. This is information, plain and organized, so you know what to ask for — and what to bring to your attorney.</p>
 </header>
 <main>
 <section class="card" id="intake">
-  <h2>1. Who and where</h2>
-  <label>Care is for</label>
+  <h2>1. Who needs the care?</h2>
+  <label>Who is this for?</label>
   <select id="who"><option value="parent">My parent</option><option value="self">Me</option><option value="spouse">My spouse</option><option value="other">Other relative / client</option></select>
   <label>Age of person needing care</label>
   <input type="number" id="age" value="78" min="18" max="110">
@@ -65,13 +65,13 @@
   <select id="state"><option value="MA">Massachusetts</option><option value="other">Another state (federal screen only)</option></select>
   <label>Living situation</label>
   <select id="living"><option value="family">Lives with family caregiver</option><option value="own">Own home, caregiver comes in</option><option value="alone">Lives alone, no regular caregiver</option><option value="facility">Assisted living / nursing facility</option></select>
-  <label>Caregiver relationship (who would be paid)</label>
+  <label>Who does the caregiving?</label>
   <select id="cgrel"><option value="child">Adult child</option><option value="spouse">Spouse</option><option value="relative">Other relative / friend</option><option value="none">No family caregiver</option></select>
-  <label>Is the caregiver their legal guardian?</label>
+  <label>Is that caregiver their legal guardian?</label>
   <select id="guardian"><option value="no">No</option><option value="yes">Yes</option><option value="considering">Considering it</option></select>
 
-  <h2 style="margin-top:28px">2. Existing coverage</h2>
-  <label>Main coverage now</label>
+  <h2 style="margin-top:28px">2. What coverage do they have now?</h2>
+  <label>Their main coverage right now</label>
   <select id="coverage">
     <option value="original">Original Medicare A+B</option>
     <option value="advantage">Medicare Advantage</option>
@@ -84,11 +84,11 @@
   </select>
   <label>Veteran status</label>
   <select id="vet"><option value="no">Not a veteran / spouse not a veteran</option><option value="vet">Person is a veteran</option><option value="survivor">Unremarried surviving spouse of wartime veteran</option><option value="unknown">Don't know</option></select>
-  <label>Old long-term care / hybrid life policy in a drawer?</label>
+  <label>Any old long-term care policy sitting in a drawer?</label>
   <select id="oldltc"><option value="unknown">Don't know — haven't checked</option><option value="yes">Yes</option><option value="no">No</option></select>
 
-  <h2 style="margin-top:28px">3. Money (bands — no exact figures needed)</h2>
-  <label>Monthly income of person needing care</label>
+  <h2 style="margin-top:28px">3. Money — rough numbers are fine</h2>
+  <label>What comes in every month?</label>
   <select id="income">
     <option value="1330">Up to $1,330/mo</option>
     <option value="1769">$1,331 – $1,769/mo</option>
@@ -98,10 +98,10 @@
     <option value="9999">Over $2,993/mo</option>
     <option value="0">Don't know</option>
   </select>
-  <label>Countable assets (bank accounts etc., not the home)</label>
+  <label>Money in the bank and investments — not counting the house</label>
   <select id="assets"><option value="2000">Up to $2,000</option><option value="10000">$2,001 – $10,000</option><option value="99999">Over $10,000</option><option value="0">Don't know</option></select>
 
-  <h2 style="margin-top:28px">4. Health and care need</h2>
+  <h2 style="margin-top:28px">4. How sick are they? What help do they need?</h2>
   <label>Conditions</label>
   <div class="checks">
     <label><input type="checkbox" id="c-dementia"> Dementia</label>
@@ -111,72 +111,72 @@
     <label><input type="checkbox" id="c-stroke"> Stroke</label>
     <label><input type="checkbox" id="c-other"> Other chronic condition</label>
   </div>
-  <label>Daily activities needing HANDS-ON help (bathing, dressing, toileting, transfers, eating, meds)</label>
+  <label>What do they need hands-on help with? Bathing, dressing, bathroom, getting up, eating, medicine</label>
   <select id="adlHands"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3 or more</option></select>
-  <label>Daily activities needing cueing / supervision only</label>
+  <label>What do they need watching or reminding for?</label>
   <select id="adlCue"><option value="0">0</option><option value="1">1</option><option value="2" selected>2 or more</option></select>
-  <label>Needs near-24-hour supervision / nursing-home level of care?</label>
+  <label>Do they need someone there around the clock?</label>
   <select id="nflevel"><option value="yes">Yes / likely</option><option value="no">No</option><option value="unknown">Don't know</option></select>
-  <label>Main goal</label>
+  <label>What do you need most?</label>
   <select id="goal"><option value="pay">Get the family caregiver paid</option><option value="respite">Respite / breaks</option><option value="costs">Cut premiums and copays</option><option value="home">Keep them home as long as possible</option><option value="all">All of it</option></select>
 
 
-  <h2 style="margin-top:28px">5. Home and assets — protecting them from the state</h2>
+  <h2 style="margin-top:28px">5. The house — how do you keep the state from taking it?</h2>
   <div class="door" style="border-left-width:6px">
-    <strong>The house and the 5-year lookback, short and plain (Massachusetts):</strong>
-    When MassHealth long-term care is applied for, the state looks back <strong>60 months — five years</strong> — at gifts, deed transfers, adding someone to a deed, trust funding, and sales below fair market value. A transfer inside that window can create a penalty period where MassHealth will not pay for nursing-facility care, unless an exemption fits — for example a spouse, a disabled or minor child, or in some cases an adult-child caregiver who lived in the home and provided care.
+    <strong>Here is what nobody tells you about the house.</strong>
+    If your loved one ever needs MassHealth to help pay for a nursing home, the state looks back <strong>five years</strong> at everything: money given away, a name added to the deed, a house put in a trust, anything sold for less than it was worth. If they find a transfer in those five years, they can refuse to pay for a stretch of time — unless it fits an exception, like a spouse, a disabled child, or a son or daughter who lived there and did the caregiving.
     <br><br>
-    While the person is alive, the Massachusetts home they live in as their principal residence is generally <strong>noncountable</strong> for MassHealth eligibility, subject to a home-equity limit and lien rules; that limit does not apply the same way while a spouse or certain protected family members live there. After death, MassHealth estate recovery generally reaches only the <strong>probate estate</strong> for certain benefits paid at age 55 or older, with exceptions, deferrals, and hardship waivers — a home that passes outside probate is treated differently from a home still in the deceased person's sole name.
+    While your loved one is alive and living in the house, Massachusetts usually does not count the house against them, though there are limits and lien rules, and it works different when a spouse or certain family still live there. After they pass, the state can come after what is left in probate for some of what it paid after age 55 — with exceptions and hardship waivers. A house still in their name alone is treated different from one that passes outside probate. That difference can be the whole house.
     <br><br>
-    That is the category, and here is exactly what the paid packet gives you on it: <strong>house-protection analysis for your deed and who lives there, your 5-year lookback exposure transfer by transfer, exemption screening (spouse, disabled/minor child, caregiver-child, sibling), exact programs and figures, penalty math, estate-recovery exposure, document checklists that prove residence and care, call scripts, and the attorney-ready fact brief in attorney order.</strong> The free packet does not build that key information — it only shows the category exists. The $29.99 comprehensive packet delivers it, built for your attorney so no time is wasted on him chasing information and costing you more money. Information only, not legal advice; do not sign a deed, trust, or transfer from this page alone.
+    The free packet tells you this is something you need to deal with. It does not work it out for you. The big packet does: <strong>your deed, who lives there, every transfer in the last five years, which exceptions might fit your family, the penalty math, what the state could come after later, the papers that prove who lived there and who did the care, what to say on the calls, and all of it written up for your attorney.</strong> Do not sign a deed or a trust off this page. Bring the packet to a lawyer first.
   </div>
-  <label>Who owns the home they live in?</label>
+  <label>Whose name is on the house?</label>
   <select id="homeown"><option value="them">They own it (their name on deed)</option><option value="spouse">Spouse owns / joint with spouse</option><option value="child">Adult child / family owns it</option><option value="rent">Rent / no home owned</option><option value="unknown">Don't know</option></select>
-  <label>Home value (rough band) and mortgage?</label>
+  <label>What is the house worth, roughly? Any mortgage left?</label>
   <select id="homeval"><option value="450">Under $450k, little/no mortgage</option><option value="600">$450k – $650k</option><option value="900">$650k – $1.13M</option><option value="1500">Over $1.13M equity</option><option value="mortgage">Mortgage still owed (equity much lower)</option><option value="0">Don't know</option></select>
-  <label>Who lives in the home, and how long?</label>
+  <label>Who lives in the house, and for how long?</label>
   <select id="homelive"><option value="cg2">Adult-child caregiver, 2+ years</option><option value="cg1">Adult-child caregiver, under 2 years</option><option value="spouse">Spouse lives there</option><option value="sibling">Sibling with ownership share, 1+ year</option><option value="alone">They live alone / caregiver comes in</option><option value="other">Other</option></select>
-  <label>Deed / trust situation now</label>
+  <label>Is there a trust? How is the deed set up?</label>
   <select id="deed"><option value="sole">Sole name, no trust</option><option value="revocable">Revocable living trust</option><option value="irrevocable">Irrevocable trust (when funded?)</option><option value="lifeestate">Life estate deed</option><option value="joint">Joint with child/family</option><option value="unknown">Don't know</option></select>
-  <label>Timing — when might nursing-home / MassHealth long-term care be needed?</label>
+  <label>How soon could a nursing home be in the picture?</label>
   <select id="timing"><option value="5plus">5+ years away, planning ahead</option><option value="2to5">2–5 years</option><option value="now">Now / crisis (in or entering facility)</option><option value="unknown">Don't know</option></select>
-  <label>Any gifts, deed transfers, or big money moved in last 5 years?</label>
+  <label>Has any money or property been given away in the last 5 years?</label>
   <select id="gifts"><option value="no">No</option><option value="yes">Yes</option><option value="unknown">Don't know</option></select>
 
-  <p style="margin-top:24px"><button onclick="buildPlan()">Build my free information packet</button></p>
+  <p style="margin-top:24px"><button onclick="buildPlan()">Show me my free packet</button></p>
 
-  <h2 style="margin-top:32px" id="comprehensive">6. Comprehensive packet — $29.99 one time</h2>
-  <div class="door" style="border-left-width:6px;font-size:1.08rem"><strong>We build the big packet for your attorney — so no time is wasted on him chasing information, and costing you more money.</strong> You walk in with the facts already organized in the order he needs them, and his time goes to advice, not paperwork.</div>
-  <p class="sub"><strong>What the $29.99 buys — the full contents list. We tell you exactly what is in it; the free packet just does not build it:</strong></p>
+  <h2 style="margin-top:32px" id="comprehensive">6. The big packet — $29.99, one time</h2>
+  <div class="door" style="border-left-width:6px;font-size:1.08rem"><strong>We build the big packet for your attorney — so no time is wasted on him chasing information, and costing you more money.</strong> You walk in with it all in order. His time goes to helping you, not digging through a shoebox.</div>
+  <p class="sub"><strong>Here is exactly what is in the big packet. We are not hiding it — the free packet just does not build it for you:</strong></p>
 <ul class="sub" style="text-align:left">
-<li><strong>Secondary coverage stack</strong> — what sits behind Medicare: QMB/SLMB/QI, Medigap, retiree/union, VA, MassHealth doors, keep/add/drop and why</li>
-<li><strong>Caregiver paycheck</strong> — PCA and Adult Foster Care (AFC) screening, who can and cannot be paid, surrogate/guardian bars, paycheck math at your hours</li>
-<li><strong>Respite</strong> — GUIDE dementia respite, Family Caregiver Support, grant respite, exact amounts and how to claim them</li>
-<li><strong>Home, house and assets</strong> — house-protection analysis, 5-year lookback exposure transfer by transfer, exemption screening, penalty math, estate-recovery exposure, trusts and deed flags</li>
-<li><strong>Nursing home</strong> — level-of-care screening, MassHealth long-term-care doors, timing (plan-ahead vs crisis), facility/discharge deadlines</li>
-<li><strong>Exact programs, figures and thresholds</strong> — matched to your answers, income/asset limits, premiums and copays in dollars</li>
-<li><strong>Closed doors and why</strong> — what will not work for your situation, so you stop chasing it</li>
-<li><strong>Call scripts</strong> — the exact calls to make, in order, with what to say and what to ask for</li>
-<li><strong>Checklists</strong> — documents to gather, residence/care proof, missing-items page</li>
-<li><strong>Attorney-ready brief</strong> — facts organized in attorney intake order, built for your attorney so no time is wasted on him chasing information and costing you more money</li>
-<li><strong>CareHours</strong> — free caregiver-hours tool inside the Navigator (section 7), to prove the work behind the packet</li>
+<li><strong>What pays after Medicare</strong> — QMB, SLMB, QI, Medigap, retiree or union coverage, VA, MassHealth. What to keep, what to add, what to drop, and why.</li>
+<li><strong>Getting the caregiver paid</strong> — PCA and Adult Foster Care, who can be paid and who cannot, and what the paycheck actually looks like at your hours.</li>
+<li><strong>A break for the caregiver</strong> — GUIDE dementia respite, Family Caregiver Support, grants. How much, and how you claim it.</li>
+<li><strong>The house and everything they own</strong> — the five-year lookback, transfer by transfer, the exceptions, the penalty math, what the state could come after, and the deed and trust problems to fix before it is too late.</li>
+<li><strong>If a nursing home is coming</strong> — whether they qualify, which MassHealth door to use, planning ahead versus crisis, and the deadlines you cannot miss.</li>
+<li><strong>The real numbers</strong> — exact programs, exact income and asset limits, premiums and copays in dollars, matched to your answers.</li>
+<li><strong>What will not work</strong> — told straight, so you stop wasting time and hope on it.</li>
+<li><strong>The calls, in order</strong> — who to call first, what to say, and what to ask for.</li>
+<li><strong>The paper list</strong> — every document to gather, proof of who lived there and who did the care, and a page for what is still missing.</li>
+<li><strong>The attorney packet</strong> — your whole situation written up in the order a lawyer needs it, so no time is wasted on him chasing information and costing you more money.</li>
+<li><strong>CareHours</strong> — free, right here in the Navigator, so the hours of care are written down and can be proved.</li>
 </ul>
-<p class="sub">Information and organization only — not insurance, legal, tax, or medical advice. Free packet = summary of categories only. Paid packet = all of the above, built for your answers.</p>
-  <p style="margin-top:16px"><a href="https://buy.stripe.com/aFadR93Pnalf0NY6kf3Nm0b"><button type="button">Buy the comprehensive packet — $29.99</button></a></p>
-  <p class="small" id="paid-note">After checkout you return here and the exact-figure intake below unlocks. Already paid and landed back here? The intake unlocks automatically on the return link.</p>
-  <p class="small">Clearly separated from the free packet above. The free packet uses bands only. This section asks for exact figures and names so the bot can build the comprehensive packet, including an attorney-ready fact brief in the order elder-law attorneys intake: people, authority, income, assets, home, debts, coverage, care, transfers, goals, deadlines, documents. <strong>Privacy:</strong> last 4 digits only for any account or Social Security number — there is no field for a full SSN anywhere on this page, and full account numbers are never asked for. Everything still runs in your browser; nothing entered here is stored or transmitted — it runs in your browser.</p>
-  <label style="font-weight:normal"><input type="checkbox" id="comp-consent" onchange="toggleComp()"> I understand this is information and organization only — not legal, insurance, tax, or medical advice, and no attorney-client relationship is created. I consent to entering exact figures for the comprehensive packet.</label>
+<p class="sub">This is information, organized for you. It is not insurance advice, legal advice, tax advice, or medical advice. The free packet shows you the shape of it. The big packet builds it for your family.</p>
+  <p style="margin-top:16px"><a href="https://buy.stripe.com/aFadR93Pnalf0NY6kf3Nm0b"><button type="button">Get the big packet — $29.99</button></a></p>
+  <p class="small" id="paid-note">After you pay, you come right back here and the questions below open up. Already paid? They open on their own when you land back here.</p>
+  <p class="small">This part asks for the real numbers and names, because the big packet cannot be built on rough guesses. It puts everything in the order a lawyer asks for it: the people, who can sign, income, savings, the house, debts, coverage, care, anything given away, what you want, deadlines, documents. <strong>Your privacy:</strong> last 4 digits only, ever. There is no place on this page for a full Social Security number or a full account number. Everything stays in your browser. Nothing is saved. Nothing is sent.</p>
+  <label style="font-weight:normal"><input type="checkbox" id="comp-consent" onchange="toggleComp()"> I understand this is information, organized for me — not legal, insurance, tax, or medical advice, and it does not make anybody my lawyer. I am okay entering the real numbers to build the big packet.</label>
   <fieldset id="comp-fields" disabled>
-    <legend>Comprehensive packet intake — exact figures</legend>
+    <legend>The big packet — the real numbers</legend>
 
-    <h3>Cover facts</h3>
+    <h3>The basics</h3>
     <label>Prepared by (name / relationship)</label><input type="text" id="cp-preparer">
     <label>Facts as of (date)</label><input type="date" id="cp-factsdate">
     <label>Urgency / planning horizon</label>
     <select id="cp-urgency"><option value="">Not provided</option><option>5+ years, planning ahead</option><option>2-5 years</option><option>Crisis — in facility or discharge pending</option></select>
     <label>One-line goal, in the family's exact words</label><input type="text" id="cp-goalline">
 
-    <h3>1. Family tree and people</h3>
+    <h3>1. Your family</h3>
     <label>Person needing care — full legal name</label><input type="text" id="cp-name">
     <label>Date of birth</label><input type="date" id="cp-dob">
     <label>SSN last 4 only (never the full number)</label><input type="text" id="cp-ssn4" maxlength="4" inputmode="numeric" placeholder="Last 4 only">
@@ -188,7 +188,7 @@
     <label>Prior marriages / deceased spouse date</label><input type="text" id="cp-prior-marriages">
     <label>Family conflict, estrangement, or competing decision-makers</label><textarea id="cp-conflict"></textarea>
 
-    <h3>2. Capacity and authority</h3>
+    <h3>2. Who can sign? Who decides?</h3>
     <label>Diagnoses affecting capacity (type/stage, who diagnosed, when)</label><textarea id="cp-diagnoses"></textarea>
     <label>Capacity concerns, in the family's words</label><textarea id="cp-capacity"></textarea>
     <label>Durable POA (exists? date signed, agent, successor, springing or immediate, gifting authority yes/no/unknown)</label><textarea id="cp-poa"></textarea>
@@ -198,16 +198,16 @@
     <label>Guardianship / conservatorship (none / petitioned / in place — court, docket, guardian)</label><input type="text" id="cp-guardianship">
     <label>Who makes decisions day to day / who the person trusts</label><input type="text" id="cp-decisions">
 
-    <h3>3. Income — exact amounts (replaces the free-tier band)</h3>
+    <h3>3. Income — the real amounts</h3>
     <table><tr><th>Source</th><th>Gross $/mo</th><th>Payee / start date / deposit bank + last 4</th></tr><tr><td>Social Security retirement/disability</td><td><input type="number" id="inc-ssa" min="0" step="0.01"></td><td><input type="text" id="inc-ssa-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>SSI</td><td><input type="number" id="inc-ssi" min="0" step="0.01"></td><td><input type="text" id="inc-ssi-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Pension(s)</td><td><input type="number" id="inc-pension" min="0" step="0.01"></td><td><input type="text" id="inc-pension-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Annuity payments</td><td><input type="number" id="inc-annuity" min="0" step="0.01"></td><td><input type="text" id="inc-annuity-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>VA benefits</td><td><input type="number" id="inc-va" min="0" step="0.01"></td><td><input type="text" id="inc-va-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Rental income</td><td><input type="number" id="inc-rental" min="0" step="0.01"></td><td><input type="text" id="inc-rental-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Trust income</td><td><input type="number" id="inc-trust" min="0" step="0.01"></td><td><input type="text" id="inc-trust-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Part-time work</td><td><input type="number" id="inc-work" min="0" step="0.01"></td><td><input type="text" id="inc-work-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Required minimum distributions</td><td><input type="number" id="inc-rmd" min="0" step="0.01"></td><td><input type="text" id="inc-rmd-note" placeholder="Payee, start date, bank + last 4 only"></td></tr><tr><td>Other income</td><td><input type="number" id="inc-other" min="0" step="0.01"></td><td><input type="text" id="inc-other-note" placeholder="Payee, start date, bank + last 4 only"></td></tr></table>
     <label>Income notes (COLA, tax notes, anything irregular)</label><textarea id="cp-income-notes"></textarea>
 
-    <h3>4. Assets — exact balances, titling, beneficiaries (replaces the free-tier band)</h3>
+    <h3>4. Savings and property — real balances, whose name, who gets it</h3>
     <table><tr><th>Asset</th><th>Approx. balance $</th><th>Institution + last 4 / exact titling / beneficiaries / balance date</th></tr><tr><td>Checking account(s)</td><td><input type="number" id="ast-checking" min="0" step="0.01"></td><td><input type="text" id="ast-checking-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Savings account(s)</td><td><input type="number" id="ast-savings" min="0" step="0.01"></td><td><input type="text" id="ast-savings-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>CDs (note maturity dates)</td><td><input type="number" id="ast-cd" min="0" step="0.01"></td><td><input type="text" id="ast-cd-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Brokerage / investments</td><td><input type="number" id="ast-brokerage" min="0" step="0.01"></td><td><input type="text" id="ast-brokerage-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>IRA</td><td><input type="number" id="ast-ira" min="0" step="0.01"></td><td><input type="text" id="ast-ira-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>401(k) / employer retirement</td><td><input type="number" id="ast-401k" min="0" step="0.01"></td><td><input type="text" id="ast-401k-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Life insurance cash value (face value in notes)</td><td><input type="number" id="ast-lifecash" min="0" step="0.01"></td><td><input type="text" id="ast-lifecash-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Annuities (surrender schedule in notes)</td><td><input type="number" id="ast-annuity" min="0" step="0.01"></td><td><input type="text" id="ast-annuity-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Vehicles</td><td><input type="number" id="ast-vehicle" min="0" step="0.01"></td><td><input type="text" id="ast-vehicle-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Business interests</td><td><input type="number" id="ast-business" min="0" step="0.01"></td><td><input type="text" id="ast-business-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr><tr><td>Expected inheritances</td><td><input type="number" id="ast-inherit" min="0" step="0.01"></td><td><input type="text" id="ast-inherit-note" placeholder="Institution, last 4 only, sole/joint/TOD-POD/trust, beneficiaries"></td></tr></table>
     <label>Safe deposit box / assets held by a relative / anything in someone else's name</label><textarea id="cp-assets-held"></textarea>
     <label>Retirement details (owner, RMD status, beneficiaries)</label><textarea id="cp-retirement"></textarea>
 
-    <h3>5. The home — exact</h3>
+    <h3>5. The house — the real details</h3>
     <label>Home address</label><input type="text" id="cp-home-address">
     <label>Owner(s) exactly as on the deed + deed type</label><input type="text" id="cp-deed-owners">
     <label>Deed date + book/page if known</label><input type="text" id="cp-deed-date">
@@ -220,47 +220,47 @@
     <label>Property tax + homeowner insurance amounts, exemptions claimed (41A/41C/17D/circuit breaker), who pays what</label><textarea id="cp-home-costs"></textarea>
     <label>Intent to return if in a facility / vacancy dates</label><input type="text" id="cp-home-return">
 
-    <h3>6. Debts and obligations</h3>
+    <h3>6. What is owed</h3>
     <label>Debts with balances (mortgage, cards, medical, family loans + documented?, co-signed, tax liens, lawsuits)</label><textarea id="cp-debts"></textarea>
 
-    <h3>7. Coverage — exact</h3>
+    <h3>7. Coverage — the real details</h3>
     <label>Plan names (Medicare A/B/D, Advantage, Medigap type, MassHealth status, VA, retiree/union)</label><textarea id="cp-coverage-exact"></textarea>
     <label>Premiums paid monthly, total $</label><input type="number" id="cp-premiums" min="0" step="0.01">
     <label>MassHealth application / denial history with dates and reasons</label><textarea id="cp-masshealth-history"></textarea>
     <label>Long-term care policy if any (insurer, daily benefit, elimination period) / Extra Help status</label><textarea id="cp-ltc-exact"></textarea>
 
-    <h3>8. Care needs and caregiver arrangement</h3>
+    <h3>8. The care, day to day</h3>
     <table><tr><th>Activity</th><th>Help level</th></tr><tr><td>Bathing</td><td><select id="adl-bathing"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Dressing</td><td><select id="adl-dressing"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Toileting</td><td><select id="adl-toileting"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Transfers / mobility</td><td><select id="adl-transfers"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Eating</td><td><select id="adl-eating"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr><tr><td>Medications</td><td><select id="adl-meds"><option value="">Not provided</option><option value="hands-on">Hands-on help</option><option value="cueing">Cueing / supervision only</option><option value="independent">Independent</option></select></td></tr></table>
     <label>IADLs, falls, wandering, night needs, supervision hours/day</label><textarea id="cp-care-detail"></textarea>
     <label>Current care (who provides, hours/week, paid/unpaid, agency or family, cost)</label><textarea id="cp-current-care"></textarea>
     <label>Facility history (hospital / rehab / nursing stays with dates, discharge deadlines)</label><textarea id="cp-facility-history"></textarea>
 
-    <h3>9. Caregiver-child proof pack</h3>
+    <h3>9. Proof the caregiver lived there and did the care</h3>
     <label>Caregiver move-in date</label><input type="date" id="cp-cg-movein">
     <label>Care tasks provided (specific tasks, not "helps out")</label><textarea id="cp-cg-tasks"></textarea>
     <label>Residence-proof documents in hand (tax returns at address, ID, voter registration, utilities, bank mail)</label><textarea id="cp-cg-proof"></textarea>
     <label>Physician who can attest care delayed institutionalization (name / letter status)</label><input type="text" id="cp-cg-physician">
 
-    <h3>10. Prior transfers and gifts — 60-month ledger</h3>
+    <h3>10. Anything given away in the last five years</h3>
     <label style="font-weight:normal"><input type="checkbox" id="cp-transfers-none"> No gifts, deed transfers, joint-owner additions, trust funding, below-market sales, or loan forgiveness in the last 60 months.</label>
     <table><tr><th>Date</th><th>What was transferred</th><th>To whom</th><th>Value $</th><th>Consideration received / paper trail</th></tr><tr><td><input type="date" id="tr1-date"></td><td><input type="text" id="tr1-what"></td><td><input type="text" id="tr1-to"></td><td><input type="number" id="tr1-value" min="0" step="0.01"></td><td><input type="text" id="tr1-note"></td></tr><tr><td><input type="date" id="tr2-date"></td><td><input type="text" id="tr2-what"></td><td><input type="text" id="tr2-to"></td><td><input type="number" id="tr2-value" min="0" step="0.01"></td><td><input type="text" id="tr2-note"></td></tr><tr><td><input type="date" id="tr3-date"></td><td><input type="text" id="tr3-what"></td><td><input type="text" id="tr3-to"></td><td><input type="number" id="tr3-value" min="0" step="0.01"></td><td><input type="text" id="tr3-note"></td></tr><tr><td><input type="date" id="tr4-date"></td><td><input type="text" id="tr4-what"></td><td><input type="text" id="tr4-to"></td><td><input type="number" id="tr4-value" min="0" step="0.01"></td><td><input type="text" id="tr4-note"></td></tr></table>
     <label>Charitable / religious / birthday-holiday giving pattern</label><input type="text" id="cp-giving-pattern">
 
-    <h3>11. Goals — verbatim</h3>
+    <h3>11. What you want — in your own words</h3>
     <label>Goals in the family's exact words (stay home how long, facility acceptable when, house to whom, caregiver paid how, spouse protected how, inheritance wishes, fears)</label><textarea id="cp-goals"></textarea>
     <label>Facility preferences</label><input type="text" id="cp-facility-pref">
     <label>Trade-offs already discussed / disagreements</label><textarea id="cp-tradeoffs"></textarea>
     <label>Questions the family wants the attorney to answer</label><textarea id="cp-questions"></textarea>
 
-    <h3>12. Deadlines</h3>
+    <h3>12. Dates you cannot miss</h3>
     <label>Dated deadlines (discharge, appeal, estate-recovery notice date, renewals, CD maturities, RMD, look-back aging-out)</label><textarea id="cp-deadlines"></textarea>
 
-    <h3>13. Document inventory</h3>
-    <p class="small">"Good copy" standard: legible, complete pages including blank backs, balances dated within 30 days, name + last 4 visible, no full SSN or account numbers, PDFs named by document + date. Mark anything missing honestly — the packet includes a missing-items page.</p>
+    <h3>13. The papers</h3>
+    <p class="small">A good copy means you can read it, every page is there, balances are from the last 30 days, and only the last 4 digits show. If a paper is missing, say so — the packet keeps a list of what is still needed.</p>
     <table><tr><th>Document</th><th>Status</th><th>Document date / location</th></tr><tr><td>5 years of bank statements, all accounts</td><td><select id="doc-statements"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-statements-note"></td></tr><tr><td>Recorded deed copy (book/page)</td><td><select id="doc-deed"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-deed-note"></td></tr><tr><td>Durable POA copy</td><td><select id="doc-poa"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-poa-note"></td></tr><tr><td>Health care proxy / HIPAA release</td><td><select id="doc-proxy"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-proxy-note"></td></tr><tr><td>Will copy + original location</td><td><select id="doc-will"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-will-note"></td></tr><tr><td>Trust document(s)</td><td><select id="doc-trust"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-trust-note"></td></tr><tr><td>Income proof (SSA letter, pension statements, 1099s, tax returns)</td><td><select id="doc-income"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-income-note"></td></tr><tr><td>Beneficiary designations, per account</td><td><select id="doc-beneficiary"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-beneficiary-note"></td></tr><tr><td>Caregiver-child proof pack</td><td><select id="doc-careproof"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-careproof-note"></td></tr><tr><td>Physician letter (care delayed institutionalization)</td><td><select id="doc-physician"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-physician-note"></td></tr><tr><td>Caregiver birth certificate</td><td><select id="doc-birthcert"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-birthcert-note"></td></tr><tr><td>Transfer paper (checks, gift letters, closings)</td><td><select id="doc-transfer"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-transfer-note"></td></tr><tr><td>Coverage cards, front/back</td><td><select id="doc-cards"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-cards-note"></td></tr><tr><td>MassHealth denial letter(s)</td><td><select id="doc-denial"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-denial-note"></td></tr><tr><td>Life insurance / annuity in-force illustrations</td><td><select id="doc-insurance"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-insurance-note"></td></tr><tr><td>Marriage certificate / death certificate / divorce decrees</td><td><select id="doc-family"><option value="missing">Missing</option><option value="attached">Copy attached</option><option value="located">Located, copy pending</option><option value="na">Not applicable</option></select></td><td><input type="text" id="doc-family-note"></td></tr></table>
     <label>Originals location list (will, deed, POA)</label><textarea id="cp-originals"></textarea>
   </fieldset>
-  <p style="margin-top:16px"><button onclick="buildComprehensive()">Build comprehensive packet + attorney-ready plan</button></p>
+  <p style="margin-top:16px"><button onclick="buildComprehensive()">Build my big packet</button></p>
 
 </section>
 
@@ -268,11 +268,11 @@
 <section class="card paid" id="plan2" style="display:none"></section>
 
 <section class="card" id="carehours">
-  <h2>7. CareHours — the Navigator's free caregiver-hours tool</h2>
-  <p class="sub" style="margin:0">Part of Prodigious Coverage Navigator. The packet finds the money door; CareHours proves the work behind it. Clock in and out, log care tasks (bathing, meds, cueing, night care), estimate pay at your rate, and export a CSV for agency, MassHealth PCA/AFC, personal-care-agreement, or attorney records. Free, no sign-up, data stays on your device.</p>
+  <h2>7. CareHours — free, inside the Navigator</h2>
+  <p class="sub" style="margin:0">CareHours is part of the Navigator. The packet finds where the help and the money are. CareHours writes down the work — clock in, clock out, what you did, bathing, medicine, watching through the night. That record is what an agency, MassHealth, or a lawyer will ask for. Free. No sign-up. It stays on your device.</p>
   <p style="margin-top:16px"><a href="/carehours/"><button type="button">Open CareHours — free</button></a></p>
   <iframe src="/carehours/" title="CareHours — free caregiver hours and pay tracker" loading="lazy" style="width:100%;height:720px;border:1px solid var(--line);border-radius:12px;margin-top:16px;background:#fff8f1"></iframe>
-  <p class="small" style="margin-top:10px">CareHours also lives at <a href="/carehours/">candrdigital.com/carehours</a> — installable, works offline. Hours you log there stay in your browser on that device; export regularly.</p>
+  <p class="small" style="margin-top:10px">CareHours also lives at <a href="/carehours/">candrdigital.com/carehours</a> and works offline. Your hours stay on your device, so save a copy now and then.</p>
 </section>
 </main>
 
@@ -427,16 +427,16 @@ function buildPlan(){
   out += ma ? 'In Massachusetts the paycheck doors are public programs stacked <em>behind</em> Medicare, not instead of it — and your answers were screened against them.</p>' : 'Your answers were screened against the federal doors; Massachusetts state rules are the deep build in the comprehensive packet.</p>';
   if(alz) out += '<p><strong>Alzheimer\u2019s is dementia</strong> — every dementia door was screened for it exactly as for any other dementia diagnosis.</p>';
   if(cancer) out += '<p><strong>Cancer changes the map:</strong> treatment-cost doors were screened alongside the caregiver-pay and home-protection doors.</p>';
-  out += '<h3>What your screen found (categories)</h3>';
+  out += '<h3>What kind of help is out there for you</h3>';
   out += catLine('Free help / respite doors',free,'Exact programs, amounts, and enrollment contacts are in the comprehensive packet.');
   out += catLine('Caregiver paycheck doors',pay,'Exact programs, wage/stipend figures, and eligibility thresholds are in the comprehensive packet.');
   out += catLine('Secondary coverage behind Medicare',secondary,'Exact programs, income/asset thresholds, and what each pays are in the comprehensive packet.');
   out += catLine('Home &amp; asset protection',asset,'Exemptions, trust/deed analysis, look-back math, and documentation checklists are in the comprehensive packet.');
   out += catLine('Closed / limited doors',closed,'Which doors are closed for your situation, and why, is spelled out in the comprehensive packet.');
-  out += '<h3>Keep / drop — the one free rule</h3><p>Drop nothing yet. Never drop or switch coverage before a free SHINE counselor reviews the full picture. The keep/add/drop table for your exact coverage is in the comprehensive packet.</p>';
-  out += '<h3>Next calls</h3><p>Your local aging-services agency, MassHealth, a free SHINE counselor, and an elder-law attorney before any agreement, trust, deed, or guardianship move. The exact call order, phone numbers, and word-for-word scripts are in the comprehensive packet.</p>';
-  out += '<div class="door"><span class="tag pay">$29.99</span> <strong>Comprehensive packet — the key details</strong><br>Exact programs matched to your answers, exact figures and thresholds, paycheck math, secondary stack, home-and-asset analysis, closed doors and why, call scripts, documentation checklists, and the attorney-ready fact brief built to bring to your attorney — we build the big packet for your attorney, so no time is wasted on him chasing information and costing you more money. <a href="https://buy.stripe.com/aFadR93Pnalf0NY6kf3Nm0b">Buy the comprehensive packet — $29.99 one time</a></div>';
-  if(questions) out += '<h3>Answer these in the comprehensive intake to sharpen the plan</h3><ul>'+questions+'</ul>';
+  out += '<h3>One rule, free</h3><p>Drop nothing. Do not cancel or switch any coverage until a free SHINE counselor has looked at the whole picture. What to keep, add, or drop for your exact coverage is in the big packet.</p>';
+  out += '<h3>Who to call</h3><p>Your local aging-services agency, MassHealth, a free SHINE counselor — and a lawyer before you sign any agreement, trust, deed, or guardianship paper. The exact order, the phone numbers, and what to say are in the big packet.</p>';
+  out += '<div class="door"><span class="tag pay">$29.99</span> <strong>The big packet — the real details</strong><br>Exact programs for your family, exact numbers, caregiver paycheck math, what pays after Medicare, the house and the five-year lookback worked out, what will not work and why, the calls in order with what to say, the paper list, and the whole thing written up for your attorney — so no time is wasted on him chasing information and costing you more money. <a href="https://buy.stripe.com/aFadR93Pnalf0NY6kf3Nm0b">Get the big packet — $29.99, one time</a></div>';
+  if(questions) out += '<h3>Things the big packet will need from you</h3><ul>'+questions+'</ul>';
   out += '<p class="disc"><strong>Disclaimer:</strong> This packet was built to bring to your attorney — organized facts and information so your elder-law consult starts ahead, not from zero. Education and navigation only — not insurance, legal, tax, or medical advice, and not an enrollment or document-drafting service. Asset-protection information (trusts, deeds, transfers, estate recovery) is general education only — it is not legal advice for your situation and creates no attorney-client relationship; an elder-law attorney must review before any deed, trust, annuity, or transfer. Eligibility is decided by MassHealth, CMS, VA, and the agencies on actual facts. Figures as of Dec 2026 (MA rules v1) — verify live before acting. Information only: Prodigious Coverage Navigator is not a licensed insurance agent, broker, or advisor; it does not sell, enroll, or quote. Nothing entered here is stored or transmitted — the packet is built in your browser.</p>';
   out += '<p><button onclick="window.print()">Print / save this packet</button></p>';
 
@@ -456,7 +456,7 @@ function addMonths(dateStr,months){var d=new Date(dateStr+'T00:00:00');if(isNaN(
 
 function isPaid(){return new URLSearchParams(location.search).get('paid')==='1';}
 function buildComprehensive(){
-  if(!isPaid()){alert('The comprehensive packet is the paid tier ($29.99 one time). Use the Buy button above — after checkout you return here and this intake unlocks.');location.hash='comprehensive';return;}
+  if(!isPaid()){alert('The big packet is $29.99, one time. Use the button above — after you pay, you come back here and these questions open up.');location.hash='comprehensive';return;}
   if(!document.getElementById('comp-consent').checked){alert('The comprehensive packet needs the consent checkbox above the exact-figure section first.');return;}
   var factsDate=tv('cp-factsdate')||new Date().toISOString().slice(0,10);
   var header='<p class="disc">Family-prepared information packet — built to bring to your attorney, organized facts and information so your elder-law consult starts ahead, not from zero. Not legal advice. Prepared '+esc(factsDate)+' with Prodigious Coverage Navigator (C&amp;R Digital). Facts as reported by the family; attorney to verify.</p>';
