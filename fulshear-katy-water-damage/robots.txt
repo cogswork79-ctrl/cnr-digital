@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://candrdigital.com/fulshear-katy-water-damage/sitemap.xml

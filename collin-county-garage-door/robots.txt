@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://candrdigital.com/collin-county-garage-door/sitemap.xml
