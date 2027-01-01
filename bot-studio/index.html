@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot Studio — Design Your Prodigious Bot | C&R Digital</title>
+<style>body{font-family:system-ui,sans-serif;background:#14100c;color:#f5ead9;margin:0;padding:20px}h1{color:#ff8c1a}.wrap{display:flex;gap:24px;flex-wrap:wrap;max-width:1000px;margin:auto}.panel{background:#241a12;border:1px solid #4a3420;border-radius:16px;padding:18px;flex:1;min-width:280px}label{display:block;margin:12px 0 4px;font-weight:600}select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #6b4a2a;background:#171008;color:#f5ead9}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw button.on{border-color:#fff}button.cta{background:#ff8c1a;color:#14100c;border:0;padding:14px 20px;border-radius:10px;font-weight:800;width:100%;margin-top:16px;cursor:pointer}a{color:#ffb25e}</style></head>
+<body><div class="wrap"><div class="panel"><h1>🎨 Bot Studio</h1><p>Design your Prodigious Bot. Pick the bot, build the look — hair, eyes, skin, clothing — then send us your design and we build it.</p>
+<label>Which bot?</label><select id="bot"><option>Prodigious Actor</option><option>Prodigious Operator</option><option>Prodigious Secretary</option><option>Prodigious Esquire</option><option>Prodigious Tutors</option><option>Prodigious Coverage Navigator</option><option>Prodigious Recovery</option></select>
+<label>Bot name</label><input id="name" value="My Bot">
+<label>Skin color</label><div class="sw" id="skin"></div>
+<label>Hair color</label><div class="sw" id="hair"></div>
+<label>Hair style</label><select id="hairstyle"><option value="short">Short</option><option value="long">Long</option><option value="bun">Bun</option><option value="mohawk">Mohawk</option><option value="bald">Bald</option></select>
+<label>Eye color</label><div class="sw" id="eyes"></div>
+<label>Clothing</label><select id="cloth"><option value="suit">Suit</option><option value="hoodie">Hoodie</option><option value="tee">T-Shirt</option><option value="dress">Dress</option></select>
+<label>Clothing color</label><div class="sw" id="clothc"></div>
+<button class="cta" onclick="send()">Send my design to C&R →</button>
+<p>Every bot comes with our anti-malware program Eliminator for free. <a href="/">candrdigital.com</a></p></div>
+<div class="panel" style="text-align:center"><svg id="av" viewBox="0 0 300 380" width="100%" style="max-width:340px">
+<rect width="300" height="380" rx="20" fill="#2b1d10"/>
+<path id="body" d="M70 380 L85 270 Q150 240 215 270 L230 380 Z" fill="#1f4e79"/>
+<path id="shirt" d="M125 262 L150 320 L175 262 L160 252 L140 252 Z" fill="#fff"/>
+<rect x="132" y="215" width="36" height="45" rx="12" id="neck" fill="#e8b08a"/>
+<ellipse cx="150" cy="160" rx="62" ry="72" id="face" fill="#e8b08a"/>
+<path id="hairp" d="M86 150 Q82 78 150 76 Q218 78 214 150 Q200 105 150 104 Q100 105 86 150Z" fill="#3a2410"/>
+<circle cx="126" cy="162" r="10" fill="#fff"/><circle cx="174" cy="162" r="10" fill="#fff"/>
+<circle id="e1" cx="126" cy="162" r="5" fill="#4a2c14"/><circle id="e2" cx="174" cy="162" r="5" fill="#4a2c14"/>
+<path d="M128 205 Q150 220 172 205" stroke="#8a4b2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg><h2 id="cap">My Bot</h2><p id="spec"></p></div></div>
+<script>
+const S={skin:'#e8b08a',hair:'#3a2410',eyes:'#4a2c14',clothc:'#1f4e79'};
+function sw(id,cols,key){const el=document.getElementById(id);cols.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.title=c;if(S[key]===c)b.className='on';b.onclick=()=>{S[key]=c;[...el.children].forEach(x=>x.className='');b.className='on';draw()};el.appendChild(b)})}
+sw('skin',['#ffe0bd','#f1c27d','#e8b08a','#c68642','#8d5524','#5c3a21'],'skin');
+sw('hair',['#111111','#3a2410','#7a4a21','#c98a3d','#e8e0d0','#b03a2e','#ff8c1a','#2e6fd8','#7d3c98','#1e8449'],'hair');
+sw('eyes',['#4a2c14','#1a1a1a','#2e6fd8','#1e8449','#7d6608','#808b96'],'eyes');
+sw('clothc',['#1f4e79','#141414','#7b241c','#145a32','#6c3483','#ff8c1a','#f5ead9','#2e86c1'],'clothc');
+const hairPaths={short:'M86 150 Q82 78 150 76 Q218 78 214 150 Q200 105 150 104 Q100 105 86 150Z',long:'M78 260 Q70 70 150 68 Q230 70 222 260 L196 260 Q205 120 150 104 Q95 120 104 260Z',bun:'M88 148 Q86 84 150 82 Q214 84 212 148 Q198 108 150 106 Q102 108 88 148Z',mohawk:'M132 150 Q128 40 150 34 Q172 40 168 150 Q150 118 132 150Z',bald:''};
+function draw(){face.setAttribute('fill',S.skin);neck.setAttribute('fill',S.skin);hairp.setAttribute('fill',S.hair);hairp.setAttribute('d',hairPaths[hairstyle.value]);e1.setAttribute('fill',S.eyes);e2.setAttribute('fill',S.eyes);body.setAttribute('fill',S.clothc);shirt.style.display=cloth.value==='suit'?'':'none';cap.textContent=name.value||'My Bot';spec.textContent=bot.value+' · '+hairstyle.value+' hair · '+cloth.value}
+['bot','name','hairstyle','cloth'].forEach(id=>document.getElementById(id).oninput=draw);draw();
+function send(){const t=`Bot Studio design%0ABot: ${bot.value}%0AName: ${name.value}%0ASkin: ${S.skin}%0AHair: ${S.hair} (${hairstyle.value})%0AEyes: ${S.eyes}%0AClothing: ${cloth.value} ${S.clothc}`;location.href='mailto:cogswork79@gmail.com?subject=My Prodigious Bot design&body='+t}
+</script></body></html>
