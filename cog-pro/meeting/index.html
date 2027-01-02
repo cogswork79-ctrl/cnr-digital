@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Cog Pro Meeting Room · C&amp;R Digital</title>
+<meta name="description" content="Cog Pro meeting room: you, Cog, and the Cog Pro talking avatars in one room. Computer Operated Guidance Pro — the ringmaster — delegating to the unseen Prodigious bots. Not just a bot, it's an AI.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#171310;color:#f5ede4}
+main{max-width:1080px;margin:auto;padding:16px 14px 40px}h1{text-align:center;margin:8px 0 2px;font-size:30px}
+.sub{text-align:center;color:#d6c7b2;margin:4px auto 12px;line-height:1.45;max-width:720px}
+.card{background:#241d17;border:1px solid #4a3826;border-radius:16px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{background:#120e0b;border:1px solid #4a3826;border-radius:14px;overflow:hidden}
+.tile .stage{aspect-ratio:4/3;background:#0d0a08;display:flex;align-items:center;justify-content:center;position:relative}
+.tile img.face,.tile video.cam{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.tile iframe{width:100%;height:100%;min-height:300px;border:0;display:block;background:#120e0b}
+.tile .bar{padding:10px 12px}.tile .name{font-weight:800}.tile .role{color:#cbb99f;font-size:13.5px;line-height:1.4}
+.code{color:#8a755c;font-size:11px}
+button{font-size:15px;padding:11px;border-radius:11px;border:0;background:#ea580c;color:#fff;font-weight:700;width:100%;margin:5px 0;cursor:pointer}
+button.alt{background:#3b2c1e;color:#f5ede4}button.on{outline:3px solid #ea580c;outline-offset:-3px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;min-width:140px}
+a.talk{display:block;text-align:center;background:#3b2c1e;color:#f5ede4;font-weight:700;padding:11px;border-radius:11px;text-decoration:none;margin:5px 0}
+.muted,small{color:#cbb99f;line-height:1.5}details summary{cursor:pointer;font-weight:700}
+textarea{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:11px;border:1px solid #6b5138;background:#120e0b;color:#fff;margin:5px 0}
+.gate{border-color:#9a3412}.spot{grid-column:1/-1}.spot iframe{min-height:420px}
+</style></head><body><main>
+<h1>Cog Pro Meeting Room</h1>
+<p class="sub"><strong>Not just a bot, it's an AI.</strong><br>
+You, Cog, and Cog Pro — Computer Operated Guidance Pro, the ringmaster — in one room.
+Cog Pro remembers your standing orders, delegates to the unseen Prodigious bots, and reports back.
+You approve money, sends, and legal.</p>
+
+<div class="card"><div class="row">
+<button id="mode-spot" class="on">Spotlight — talk to one</button>
+<button id="mode-grid" class="alt">All four faces</button>
+<a class="talk" href="../" style="flex:1;min-width:140px">Manager desk →</a>
+</div>
+<p class="muted" id="how">Spotlight: pick a face, tap its call button, allow the microphone, and talk.
+All four: every face loads in the grid — start a call on the one you want to speak with.</p></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="card"><h3 style="margin:8px 0">Meeting notes</h3>
+<p class="muted">Saved on this device only. Nothing is sent, posted, or filed from this page.</p>
+<textarea id="notes" rows="4" placeholder="Decisions, standing orders, jobs to delegate…"></textarea>
+<div class="row"><button id="savenotes" class="alt">Save notes</button>
+<button id="clearnotes" class="alt">Clear notes</button></div>
+<p class="muted" id="notestatus"></p></div>
+
+<div class="card"><details><summary>Internal code names — Ryan + Cog only</summary>
+<p class="muted">Code names, not everyday names. Customers see Cog Pro.<br>
+Ryan = Dragonhawk · Cog = Tiger Claw · Man 1 = Dog Balls · Man 2 = Shit Stain ·
+Woman 1 (black hair) = Pussy Pants · Woman 2 (blonde highlights) = Taint Toggle.</p></details></div>
+
+<div class="card gate"><h3 style="margin:8px 0">Honest proof limits</h3>
+<p class="muted">The four talking faces are live Anam Cog Pro personas (free demo: 3 minutes per call,
+30 minutes/month total, watermark, non-commercial — demo only, not for charging customers).
+Each face is its own one-to-one call: the faces do not hear each other yet, and this room puts
+you, Cog, and the faces side by side so you talk to one at a time. A true group call where
+everyone hears everyone needs the server wiring (Simli hour face + company brain) — that is the
+next build, and the Simli key goes in the lockbox, never in the browser.
+The Cog tile is desk Cog's picture; desk Cog himself works in chat and on the manager desk.
+Cog Pro is based on desk Cog and is not desk Cog himself. Your camera preview, if you turn it
+on, stays on your device — nothing is recorded or sent.</p></div>
+<p class="sub"><small>C&amp;R Digital · candrdigital.com</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const FACES=[
+ {img:"face-man1.webp",label:"Cog Pro — Man 1",code:"Dog Balls",id:"b578b474-94c6-5427-a50d-6f27b2c44983",share:"PxGHz468Sd5yu5U_Sw40p"},
+ {img:"face-man2.webp",label:"Cog Pro — Man 2",code:"Shit Stain",id:"7dc71246-33a0-5bcf-94fd-4f4f6928a2cb",share:"4AomBmlQO6afHgLQQLoPP"},
+ {img:"face-woman1.webp",label:"Cog Pro — Woman 1",code:"Pussy Pants",id:"6291fc50-5862-51a3-ab76-7a2932c34547",share:"ErqLNrwTtUjLMuaoV9u7Z"},
+ {img:"face-woman2.webp",label:"Cog Pro — Woman 2",code:"Taint Toggle",id:"db4d2cb6-ede7-55e7-8660-797831529771",share:"u0aKWzN22v_zE1sCsOpYd"}];
+let mode="spot",spot=0,camStream=null;
+const frame=f=>'<iframe title="Talking '+f.label+'" allow="microphone; camera; autoplay" referrerpolicy="origin" src="https://lab.anam.ai/frame/'+f.id+'?theme=dark&call-to-action=Talk%20to%20Cog%20Pro"></iframe>';
+function tile(inner,name,role,code,extra){return '<div class="tile'+(extra||"")+'"><div class="stage">'+inner+'</div><div class="bar"><div class="name">'+name+'</div><div class="role">'+role+'</div>'+(code?'<div class="code">code: '+code+'</div>':"")+'</div></div>';}
+function render(){
+ let h="";
+ h+=tile(camStream?'<video class="cam" id="cam" autoplay muted playsinline></video>'
+   :'<div style="text-align:center;padding:20px"><div style="font-size:54px;font-weight:800;color:#ea580c">R</div><button id="camon" style="width:auto;padding:11px 18px">Turn my camera on</button><div class="muted"><small>Preview only — stays on your device</small></div></div>',
+   "Ryan","Owner — you run the meeting. Money, sends, and legal are your call.","Dragonhawk");
+ h+=tile('<img class="face" src="cog-robot.webp" alt="Cog, blue-metal robot in top hat and orange suit">',
+   "Cog","Desk Cog — co-builder and operator. He works in chat and runs the manager desk.","Tiger Claw");
+ if(mode==="spot"){
+  const f=FACES[spot];
+  h+=tile(frame(f),f.label,"Live talking avatar — tap the call button and talk. Ringmaster: remembers standing orders, delegates to the unseen Prodigious bots, reports back.",f.code," spot");
+  FACES.forEach((g,i)=>{if(i!==spot)h+=tile('<img class="face" src="'+g.img+'" alt="'+g.label+'">',g.label,
+    '<button data-spot="'+i+'">Bring to spotlight</button><a class="talk" target="_blank" rel="noopener" href="https://lab.anam.ai/share/'+g.share+'">Talk live (direct)</a>',g.code);});
+ }else{
+  FACES.forEach(f=>{h+=tile(frame(f),f.label,
+    'Live talking avatar — start its call to talk.<a class="talk" target="_blank" rel="noopener" href="https://lab.anam.ai/share/'+f.share+'">Talk live (direct)</a>',f.code);});
+ }
+ $("grid").innerHTML=h;
+ if(camStream){const v=$("cam");if(v)v.srcObject=camStream;}
+ const c=$("camon");if(c)c.onclick=async()=>{try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});render();}
+   catch(e){$("how").textContent="Camera blocked or unavailable — you can still talk to the faces by microphone.";}};
+ document.querySelectorAll("[data-spot]").forEach(b=>b.onclick=()=>{spot=+b.dataset.spot;render();window.scrollTo({top:0,behavior:"smooth"});});
+ $("mode-spot").className=mode==="spot"?"on":"alt";$("mode-grid").className=mode==="grid"?"on":"alt";
+}
+$("mode-spot").onclick=()=>{mode="spot";render();};
+$("mode-grid").onclick=()=>{mode="grid";render();};
+$("notes").value=localStorage.getItem("cog-pro-meeting-notes")||"";
+$("savenotes").onclick=()=>{localStorage.setItem("cog-pro-meeting-notes",$("notes").value);$("notestatus").textContent="Saved on this device.";};
+$("clearnotes").onclick=()=>{$("notes").value="";localStorage.removeItem("cog-pro-meeting-notes");$("notestatus").textContent="Cleared.";};
+render();
+</script></body></html>
