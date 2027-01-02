@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Prodigious Cog — C&amp;R Digital</title>
-<meta name="description" content="Prodigious Cog: Computer Operated Guidance. An AI manager who remembers standing orders, delegates to a specialist team, and reports daily. Not just a bot, it's an AI.">
+<title>Cog Pro — Computer Operated Guidance Pro · C&amp;R Digital</title>
+<meta name="description" content="Cog Pro: Computer Operated Guidance Pro. The ringmaster — front speaker, manager, show operator — delegating to the unseen Prodigious bots. Not just a bot, it's an AI.">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#171310;color:#f5ede4}
 main{max-width:680px;margin:auto;padding:16px 14px 40px}h1{text-align:center;margin:8px 0 2px;font-size:30px}
@@ -21,18 +21,18 @@ small,.muted{color:#cbb99f}.row{display:flex;gap:8px}.row button{flex:1}
 .speaking{outline:3px solid #ea580c;outline-offset:2px}h3{margin:8px 0}details summary{cursor:pointer;font-weight:700}
 .gate{border-color:#9a3412}
 </style></head><body><main>
-<h1>Prodigious Cog</h1>
-<p class="sub"><strong>Not just a bot, it's an AI.</strong><br>Computer Operated Guidance — your AI manager.
-I remember your standing orders, delegate to my specialist team, and report back daily.
+<h1>Cog Pro</h1>
+<p class="sub"><strong>Not just a bot, it's an AI.</strong><br>Computer Operated Guidance Pro — the ringmaster.
+I'm the front speaker, the manager, the show operator. I remember your standing orders, delegate to the unseen Prodigious bots, and report back daily.
 You approve money, sends, and legal.</p>
 <div class="card">
-<iframe id="face" title="Talking Prodigious Cog avatar" allow="microphone; camera; autoplay" referrerpolicy="origin" src="https://lab.anam.ai/frame/b578b474-94c6-5427-a50d-6f27b2c44983?theme=dark&call-to-action=Talk%20to%20Prodigious%20Cog"></iframe>
+<iframe id="face" title="Talking Cog Pro avatar" allow="microphone; camera; autoplay" referrerpolicy="origin" src="https://lab.anam.ai/frame/b578b474-94c6-5427-a50d-6f27b2c44983?theme=dark&call-to-action=Talk%20to%20Cog%20Pro"></iframe>
 <div class="faces" id="faces"></div>
 <p class="muted" id="status">Pick a face. The avatar above talks and answers live — tap its call button and allow the microphone. If the embed is blocked, use the direct talking link:</p>
-<a class="talklink" id="talklink" href="https://lab.anam.ai/share/PxGHz468Sd5yu5U_Sw40p" target="_blank" rel="noopener">Talk live to Prodigious Cog</a>
+<a class="talklink" id="talklink" href="https://lab.anam.ai/share/PxGHz468Sd5yu5U_Sw40p" target="_blank" rel="noopener">Talk live to Cog Pro</a>
 <div class="row"><button id="talk" class="alt">Use manager voice below</button><button id="hush" class="alt">Stop voice</button></div>
 </div>
-<div class="card"><h3>Talk / type</h3><div id="chat">Hey, Prodigious Cog here. Give me a standing order, delegate a job, or ask for the report.</div>
+<div class="card"><h3>Talk / type</h3><div id="chat">Hey, Cog Pro here — Computer Operated Guidance Pro, ringmaster. Give me a standing order, delegate a job, or ask for the report.</div>
 <div class="chips">
 <button data-say="remember: report every morning, done waiting needs my call">Remember morning report</button>
 <button data-say="delegate farm: draft today's Forever Farm post, do not post yet">Delegate Farm</button>
@@ -45,7 +45,7 @@ You approve money, sends, and legal.</p>
 <input id="msg" placeholder="remember: never spend without my yes" autocomplete="off">
 <button id="send">Send to Cog</button></div>
 <div class="card"><h3>Standing orders remembered</h3><pre id="orders">none yet</pre>
-<h3>Delegation / team outputs</h3><div id="jobs"><pre>none yet</pre></div>
+<h3>Delegation / Prodigious bots outputs</h3><div id="jobs"><pre>none yet</pre></div>
 <h3>Daily report</h3><pre id="report">…</pre>
 <div class="row"><button id="refresh" class="alt">Refresh</button><button id="wipe" class="alt">Clear my memory</button></div></div>
 <div class="card"><details><summary>My identity, soul &amp; memory</summary>
@@ -61,7 +61,7 @@ identity/soul, standing-order memory, team delegation, approval gate, and daily 
 lives in this browser; the customer system stores it per-customer on the server. The hour-meeting face (Simli)
 turns on once the company's Simli API key is stored in the lockbox and put on the server — never in the browser.
 Nothing here sends,
-posts, spends, or files anything. Prodigious Cog is based on desk Cog, and is not desk Cog himself.</p></div>
+posts, spends, or files anything. Cog Pro is based on desk Cog, and is not desk Cog himself. The Prodigious bots are the unseen team behind him.</p></div>
 <p class="sub"><small>C&amp;R Digital · candrdigital.com</small></p>
 </main>
 <script>
@@ -76,8 +76,8 @@ const save=()=>localStorage.setItem("prodigious-cog",JSON.stringify(S));
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\n+/g," ").slice(0,600));
 u.rate=1.02;$("face").classList.add("speaking");u.onend=u.onerror=()=>$("face").classList.remove("speaking");speechSynthesis.speak(u);}catch(e){}}
 function report(){const b=s=>S.jobs.filter(j=>j.status===s);
-const lines=["PRODIGIOUS COG — DAILY REPORT "+new Date().toISOString().slice(0,10),
-"Not just a bot, it's an AI. Team behind the avatar, owner in charge.","","STANDING ORDERS (remembered, not retold):",
+const lines=[COG PRO — DAILY REPORT "+new Date().toISOString().slice(0,10),
+"Not just a bot, it's an AI. Cog Pro out front, Prodigious bots unseen behind him, owner in charge.","","STANDING ORDERS (remembered, not retold):",
 ...(S.orders.length?S.orders.map(o=>"  - "+o):["  - none saved yet"])];
 for(const [label,st] of [["DONE","done"],["AWAITING YOUR APPROVAL (money/sends/legal)","awaiting_approval"],["APPROVED — READY, NOT AUTO-SENT","approved_ready"]]){
 lines.push("",label+":");const js=b(st);lines.push(...(js.length?js.map(j=>"  - #"+j.id+" ["+j.team+"] "+j.title):["  - none"]));}
@@ -92,14 +92,14 @@ const gate=GATE.filter(w=>(" "+mo[2].toLowerCase()+" ").includes(w));
 const job={id:S.jobs.length+1,team:team,title:mo[2],status:gate.length?"awaiting_approval":"done",gate:gate.join(", "),
 outputs:TEAMS[team].map(n=>n+" — draft/checklist ready for owner review. Standing orders applied: "+(S.orders.join("; ")||"none saved")+". No external action taken.")};
 S.jobs.push(job);save();
-return "On it. My "+team+" team ("+TEAMS[team].join(", ")+") worked job #"+job.id+": "+job.title+". Status: "+job.status+"."+
+return "On it. My Prodigious bots — the "+team+" team ("+TEAMS[team].join(", ")+") worked job #"+job.id+": "+job.title+". Status: "+job.status+"."+
 (gate.length?" It touches money/sends/legal, so it's waiting on your approval — nothing sent.":"");}
 if(mo=low.match(/^approve\s+#?(\d+)/)){const j=S.jobs.find(x=>x.id==mo[1]);if(!j)return"No job #"+mo[1]+" found.";
 j.status="approved_ready";save();return"Approved job #"+j.id+". Marked ready — I still don't auto-send or spend; execution stays with you.";}
-if(low.includes("who are you")||low.includes("your name"))return"I'm Prodigious Cog — Computer Operated Guidance — your AI manager, based on desk Cog but not desk Cog himself. Not just a bot, it's an AI. I remember your standing orders, delegate to my specialist team, and report back daily. You approve money, sends, and legal.";
-if(/^(hi|hey|hello)\b/.test(low))return"Hey, Prodigious Cog here. Standing order, delegate a job, or ask for the report.";
+if(low.includes("who are you")||low.includes("your name"))return"I'm Cog Pro — Computer Operated Guidance Pro — the ringmaster: front speaker, manager, show operator. Based on desk Cog, not desk Cog himself. Not just a bot, it's an AI. I remember your standing orders, delegate to the unseen Prodigious bots, and report back daily. You approve money, sends, and legal.";
+if(/^(hi|hey|hello)\b/.test(low))return"Hey, Cog Pro here. Standing order, delegate a job, or ask for the report.";
 return"I can run that as a delegated job. Try: delegate farm: …, delegate esquire: …, delegate secretary: …, remember: …, or report.";}
-function render(){const f=FACES[S.face];const src="https://lab.anam.ai/frame/"+f[2]+"?theme=dark&call-to-action=Talk%20to%20Prodigious%20Cog";if(!$("face").src.includes(f[2]))$("face").src=src;$("talklink").href="https://lab.anam.ai/share/"+f[3];
+function render(){const f=FACES[S.face];const src="https://lab.anam.ai/frame/"+f[2]+"?theme=dark&call-to-action=Talk%20to%20Cog%20Pro";if(!$("face").src.includes(f[2]))$("face").src=src;$("talklink").href="https://lab.anam.ai/share/"+f[3];
 $("faces").innerHTML=FACES.map((f,i)=>'<button class="'+(i===S.face?"on":"")+'" data-face="'+i+'" aria-label="'+f[1]+'"><img src="'+f[0]+'" alt="'+f[1]+'"></button>').join("");
 document.querySelectorAll("[data-face]").forEach(b=>b.onclick=()=>{S.face=+b.dataset.face;save();render();});
 $("orders").textContent=S.orders.map(o=>"- "+o).join("\n")||"none yet";
@@ -107,7 +107,7 @@ $("jobs").innerHTML=S.jobs.length?S.jobs.slice().reverse().map(j=>"<pre>#"+j.id+
 (j.status==="awaiting_approval"?'<button data-approve="'+j.id+'">Approve #'+j.id+"</button>":"")).join(""):"<pre>none yet</pre>";
 document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>say("approve #"+b.dataset.approve));
 $("report").textContent=report();$("owner").value=S.owner;$("memory").value=S.memory;
-$("soul").textContent="IDENTITY: Prodigious Cog — Computer Operated Guidance. AI manager/boss, based on desk Cog, never claiming to be him.\nSOUL: Plain words, quick, opinions included. Work first, report done/blocked/needs-your-call. Never fake proof.\nTEAM: unseen specialists (Farm / Esquire / Secretary / General) — I delegate, track, and report.\nGATES: owner approves money, sends, posting, legal. Nothing auto-sends or spends.\nOWNER: "+(S.owner||"not set yet")+" · STANDING ORDERS: "+S.orders.length+" · JOBS: "+S.jobs.length;}
+$("soul").textContent="IDENTITY: Cog Pro — Computer Operated Guidance Pro. Ringmaster: front speaker, manager, show operator. Based on desk Cog, never claiming to be him.\nSOUL: Plain words, quick, opinions included. Work first, report done/blocked/needs-your-call. Never fake proof.\nTEAM: the Prodigious bots — unseen specialists (Farm / Esquire / Secretary / General) — I delegate, track, and report.\nGATES: owner approves money, sends, posting, legal. Nothing auto-sends or spends.\nOWNER: "+(S.owner||"not set yet")+" · STANDING ORDERS: "+S.orders.length+" · JOBS: "+S.jobs.length;}
 function say(m){const r=chat(m);$("chat").textContent=r;render();speak(r);}
 $("send").onclick=()=>{say($("msg").value);$("msg").value="";};
 $("msg").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click();});
