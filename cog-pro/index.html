@@ -76,7 +76,7 @@ const save=()=>localStorage.setItem("prodigious-cog",JSON.stringify(S));
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\n+/g," ").slice(0,600));
 u.rate=1.02;$("face").classList.add("speaking");u.onend=u.onerror=()=>$("face").classList.remove("speaking");speechSynthesis.speak(u);}catch(e){}}
 function report(){const b=s=>S.jobs.filter(j=>j.status===s);
-const lines=[COG PRO — DAILY REPORT "+new Date().toISOString().slice(0,10),
+const lines=["COG PRO — DAILY REPORT "+new Date().toISOString().slice(0,10),
 "Not just a bot, it's an AI. Cog Pro out front, Prodigious bots unseen behind him, owner in charge.","","STANDING ORDERS (remembered, not retold):",
 ...(S.orders.length?S.orders.map(o=>"  - "+o):["  - none saved yet"])];
 for(const [label,st] of [["DONE","done"],["AWAITING YOUR APPROVAL (money/sends/legal)","awaiting_approval"],["APPROVED — READY, NOT AUTO-SENT","approved_ready"]]){
