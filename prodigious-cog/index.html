@@ -8,7 +8,8 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;bac
 main{max-width:680px;margin:auto;padding:16px 14px 40px}h1{text-align:center;margin:8px 0 2px;font-size:30px}
 .sub{text-align:center;color:#d6c7b2;margin:4px 0 12px;line-height:1.45}
 .card{background:#241d17;border:1px solid #4a3826;border-radius:16px;padding:14px;margin:12px 0}
-#face{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;background:#120e0b;border-radius:14px;border:1px solid #4a3826}
+#face{width:100%;aspect-ratio:3/2;min-height:340px;border:0;background:#120e0b;border-radius:14px}
+.talklink{display:block;text-align:center;background:#ea580c;color:#fff;font-weight:700;padding:13px;border-radius:11px;text-decoration:none;margin:8px 0}
 .faces{display:flex;gap:8px;margin-top:10px}.faces button{flex:1;padding:0;overflow:hidden;background:none;border:2px solid transparent}
 .faces button.on{border-color:#ea580c}.faces img{width:100%;height:74px;object-fit:cover;object-position:top center;display:block}
 button{font-size:16px;padding:12px;border-radius:11px;border:0;background:#ea580c;color:#fff;font-weight:700;width:100%;margin:5px 0;cursor:pointer}
@@ -25,10 +26,11 @@ small,.muted{color:#cbb99f}.row{display:flex;gap:8px}.row button{flex:1}
 I remember your standing orders, delegate to my specialist team, and report back daily.
 You approve money, sends, and legal.</p>
 <div class="card">
-<img id="face" src="face-man1.webp" alt="Prodigious Cog avatar">
+<iframe id="face" title="Talking Prodigious Cog avatar" allow="microphone; camera; autoplay" referrerpolicy="origin" src="https://lab.anam.ai/frame/b578b474-94c6-5427-a50d-6f27b2c44983?theme=dark&call-to-action=Talk%20to%20Prodigious%20Cog"></iframe>
 <div class="faces" id="faces"></div>
-<p class="muted" id="status">Pick a face, tap Talk, and give me a job. Voice uses your phone's built-in speech.</p>
-<div class="row"><button id="talk">Talk to Cog</button><button id="hush" class="alt">Stop voice</button></div>
+<p class="muted" id="status">Pick a face. The avatar above talks and answers live — tap its call button and allow the microphone. If the embed is blocked, use the direct talking link:</p>
+<a class="talklink" id="talklink" href="https://lab.anam.ai/share/PxGHz468Sd5yu5U_Sw40p" target="_blank" rel="noopener">Talk live to Prodigious Cog</a>
+<div class="row"><button id="talk" class="alt">Use manager voice below</button><button id="hush" class="alt">Stop voice</button></div>
 </div>
 <div class="card"><h3>Talk / type</h3><div id="chat">Hey, Prodigious Cog here. Give me a standing order, delegate a job, or ask for the report.</div>
 <div class="chips">
@@ -53,16 +55,18 @@ You approve money, sends, and legal.</p>
 <label class="muted">Add to my memory</label><textarea id="memory" rows="3" placeholder="Facts about your business I should always know…"></textarea>
 <button id="savemem" class="alt">Save to Cog's memory</button></details></div>
 <div class="card gate"><h3>Honest proof limits</h3>
-<p class="muted">This live page proves the manager wiring: identity/soul, standing-order memory, team delegation,
-approval gate, daily report, and spoken replies (your device voice). Memory on this page lives in this browser;
-the customer system stores it per-customer on the server. The live talking face (Simli) is wired in our app and
-turns on with the company's Simli API key + face ID on the server — never in the browser. Nothing here sends,
+<p class="muted">The talking avatars above are live Anam personas (free demo: 3 minutes per call, 30 minutes/month total,
+watermark, non-commercial — demo only, not for charging customers). This page also proves the manager wiring:
+identity/soul, standing-order memory, team delegation, approval gate, and daily report. Memory on this page
+lives in this browser; the customer system stores it per-customer on the server. The hour-meeting face (Simli)
+turns on once the company's Simli API key is stored in the lockbox and put on the server — never in the browser.
+Nothing here sends,
 posts, spends, or files anything. Prodigious Cog is based on desk Cog, and is not desk Cog himself.</p></div>
 <p class="sub"><small>C&amp;R Digital · candrdigital.com</small></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const FACES=[["face-man1.webp","Man 1"],["face-man2.webp","Man 2"],["face-woman1.webp","Woman 1"],["face-woman2.webp","Woman 2"]];
+const FACES=[["face-man1.webp","Man 1","b578b474-94c6-5427-a50d-6f27b2c44983","PxGHz468Sd5yu5U_Sw40p"],["face-man2.webp","Man 2","7dc71246-33a0-5bcf-94fd-4f4f6928a2cb","4AomBmlQO6afHgLQQLoPP"],["face-woman1.webp","Woman 1","6291fc50-5862-51a3-ab76-7a2932c34547","ErqLNrwTtUjLMuaoV9u7Z"],["face-woman2.webp","Woman 2","db4d2cb6-ede7-55e7-8660-797831529771","u0aKWzN22v_zE1sCsOpYd"]];
 const TEAMS={farm:["Monitor","Content","Outreach","Tracker"],esquire:["Intake","Research","Drafting","Calendar/Filing"],
 secretary:["Answering/Intake","Calendar","Follow-up","Inbox"],general:["Research","Drafting","Tracker"]};
 const GATE=["send","email","post","publish","pay","spend","buy","charge","sign","file","submit","call","text","message","legal","contract","refund","promise"];
@@ -95,7 +99,7 @@ j.status="approved_ready";save();return"Approved job #"+j.id+". Marked ready —
 if(low.includes("who are you")||low.includes("your name"))return"I'm Prodigious Cog — Computer Operated Guidance — your AI manager, based on desk Cog but not desk Cog himself. Not just a bot, it's an AI. I remember your standing orders, delegate to my specialist team, and report back daily. You approve money, sends, and legal.";
 if(/^(hi|hey|hello)\b/.test(low))return"Hey, Prodigious Cog here. Standing order, delegate a job, or ask for the report.";
 return"I can run that as a delegated job. Try: delegate farm: …, delegate esquire: …, delegate secretary: …, remember: …, or report.";}
-function render(){$("face").src=FACES[S.face][0];
+function render(){const f=FACES[S.face];const src="https://lab.anam.ai/frame/"+f[2]+"?theme=dark&call-to-action=Talk%20to%20Prodigious%20Cog";if(!$("face").src.includes(f[2]))$("face").src=src;$("talklink").href="https://lab.anam.ai/share/"+f[3];
 $("faces").innerHTML=FACES.map((f,i)=>'<button class="'+(i===S.face?"on":"")+'" data-face="'+i+'" aria-label="'+f[1]+'"><img src="'+f[0]+'" alt="'+f[1]+'"></button>').join("");
 document.querySelectorAll("[data-face]").forEach(b=>b.onclick=()=>{S.face=+b.dataset.face;save();render();});
 $("orders").textContent=S.orders.map(o=>"- "+o).join("\n")||"none yet";
